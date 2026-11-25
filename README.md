@@ -11,7 +11,8 @@ flowchart TD
   Theta --> Bound
   Bound --> Primitive["Primitive functional equation"]
   Primitive --> Strip["Zeros in the strip for every character"]
-  Euler["Missing Euler factors are nonzero"] --> Strip
+  Euler["A character and its primitive character have the same zeros for Re(s) > 0, away from the pole"] --> Strip
+  Euler --> Bound
   Bound --> ModOne["Modulus one gives zeta nonvanishing"]
   ModOne --> RH["Completed-zeta symmetry gives RH"]
   classDef result fill:#007c7a,color:#fff,stroke:#005c5b
@@ -21,7 +22,7 @@ flowchart TD
 ## The short analytic deductions
 
 - **For zeta**, specialize the nonvanishing bound to the unique character of modulus one. A nontrivial zero to the left of the line is a zero of completed zeta because its gamma factor is nonzero. The functional equation reflects that zero to the right, contradicting nonvanishing. A zero already on the right contradicts the same bound directly. [Completed-zeta reflection](src/Formalism/GammaFactorNonvanishing/RhOfRight.lean)
-- **For a primitive character**, a zero on the left of the critical line inside the strip reflects to a zero of the inverse character on the right. For an arbitrary character, descend to its primitive character. The removed Euler factors cannot vanish there because the norm of the term subtracted from one is strictly below one. [Conductor reduction and reflection](src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean)
+- **For a primitive character**, the functional equation reflects a zero on the left of the critical line to a zero of the inverse character on the right. For an arbitrary character, the change-of-level formula multiplies the primitive L-function by Euler factors. Each factor is nonzero when `0 < s.re` because the term subtracted from one has norm strictly less than one. The resulting equivalence transfers both zeros in the strip and nonvanishing in the right half-plane. [Euler factors and the shared equivalence](src/Development/AutomorphicArithmetic/CharacterBoxes/ConductorZeros.lean) · [Reflection in the strip](src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean) · [Transfer of nonvanishing](src/Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean)
 
 ## The arithmetic input
 
@@ -34,6 +35,8 @@ The short deductions above depend on a much longer proof of nonvanishing. These 
 | Where do matching, the covolume bound and the window meet? | [Final theorem of the theta assembly](src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean) and [the unconditional conclusion](src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean) |
 
 The theta lift and the window now start from the same local-global row and local Langlands result. For the window, the local and cohomological fields pass straight through. The automorphic record supplies its rank-specific base change and the row. A separate complex multiplication record supplies the deformation and period results. [Shared input in the final argument](src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean)
+
+The local theta construction uses 20 hypotheses and the unitary third-place construction uses 47. In the theta assembly, an explicit `O : OpenLiteratureStatements` marks the steps that use the supplied arithmetic input. The local Langlands existence statement is already a field of `O`. The cohomology, cycle-height and complex multiplication results can be read independently of it. [Theta assembly](src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean) · [Complex multiplication in the window](src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean)
 
 Two intermediate proofs illustrate how the bounds are assembled.
 
@@ -51,5 +54,11 @@ lake env lean tools/Audit.lean
 ```
 
 The audit checks the five public types against explicit Mathlib statements and prints their axiom dependencies. The simplification run rebuilt the affected modules from source against a checksum-verified baseline cache, replayed each of those modules with Lean's kernel, and compared the project modules that Lean actually loaded with Trailmark's import closure. [Verification details and progress](docs/progress.md)
+
+To check the five statements independently with con-leche, run the command below after building `Main`. It compiles the challenge using Mathlib alone and asks the checker to justify its five axioms from the solution. [Challenge specification](tools/fixtures/Challenge.lean)
+
+```bash
+lake env python3 tools/check_challenge.py /path/to/con-leche --jobs 8
+```
 
 ![Proof-size history, import counts and three shortened arguments](docs/proof-progress.png)

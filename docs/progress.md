@@ -5,12 +5,23 @@
 | Original archive · `d016056c` | 175,187 | 17,374,215 | — |
 | First round · `453b6a38` | 165,081 | 16,641,514 | 732,701 |
 | Second round · `a177abad` | 164,103 | 16,523,168 | 118,346 |
+| Third round · `187baa68` | 162,544 | 16,402,970 | 120,198 |
 
-The two rounds removed **851,047 lines**, or **4.90%** of the original archive. The second round removed 978 files that contained 118,107 lines at the start of the round. Edits to the 11 retained files saved another 239 lines. All five public theorems check at the final snapshot.
+Three rounds removed **971,245 lines (5.59%)** from the original archive. The third removed 1,560 files and added one shared analytic lemma file. The retired files accounted for 120,051 lines. The edits and the new file saved another 147 lines on balance.
 
 ![Source size across Git commits, direct imports, and lines in three arguments](proof-progress.png)
 
-## Changes a reader can follow
+## Third round
+
+![Lines removed by theorem reuse and hypotheses needed by the two theta constructions](proof-reuse.png)
+
+The arithmetic slope argument and the automorphic argument now share the **Jacquet–Shalika rigidity theorem**. That one substitution removes a 568-file branch. Five more substitutions share abelian de Rham cohomology, formal algebraisation, a lattice bound, strong approximation for the special unitary group and a covariance formula. Together they account for 105,134 lines in 1,363 disjoint files. To measure a substitution, change its import edges in the previous snapshot, follow the project imports from `Main`, and count the lines in files no longer reached. Both the old and shared module names are recorded for each measurement. With a Trailmark census of `dcb7956`, `python3 tools/measure_reuse.py dcb7956 /tmp/round2-census.jsonl docs/proof-reuse.csv` reproduces all six counts from Git. [Measurements by theorem](proof-reuse.csv) · [Measurement script](../tools/measure_reuse.py)
+
+The local theta construction takes **20 fields, down from 53**. The unitary third-place construction takes **47, down from 60**. Seven helper proofs served only the discarded fields. Across the theta and window assembly, 40 other results can be stated without the `OpenLiteratureStatements` argument. The final construction reads local Langlands existence directly from that input. Lean rejected using the local-global row directly for `PairUAlt` or `CuspUAlt`. The paired statement also uses local Langlands existence, local converse and Langlands exhaustion. The cuspidal statement then uses Gelfand–Kazhdan duality. [Theta assembly](../src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean)
+
+**Passing to the primitive character preserves zeros in the positive half-plane, away from the principal pole.** A removed Euler factor has the form `1 − χ(p) p⁻ˢ`. Its second term has norm at most `p^(−Re(s)) < 1`. The change-of-level formula therefore gives a single equivalence between vanishing at level `N` and at the conductor. Its forward implication moves a zero in the strip to the primitive character. Its contrapositive transfers nonvanishing back to level `N`. [Shared Euler-factor proof](../src/Development/AutomorphicArithmetic/CharacterBoxes/ConductorZeros.lean)
+
+## Second round
 
 | Argument | Before this round | After this round |
 |---|---|---|
@@ -33,25 +44,31 @@ The three file-group comparisons count their named source files as of each snaps
 | `c814e7e5`, `74501ec8` | Narrow the theta and patching imports. Recompiling their callers identified four defining modules that the final theta assembly needed to import explicitly. |
 | `53818160`, `4c3a022` | Name the four window estimates, drop a duplicate local-depth derivation, and narrow the height and crystalline comparison imports. |
 | `ddf7642`, `a177abad` | Share the window inputs with theta and remove the 978 modules outside the resulting import closure. |
+| `d7aa202c`, `8e5785af` | Replace six independent derivations with existing proofs of the same statements. |
+| `b8d62537` | Share the conductor-zero equivalence across both analytic deductions. |
+| `d4552c30`, `472f47e` | Reduce the theta hypotheses and use the local Langlands input directly. |
+| `187baa68` | Remove 1,560 modules outside the checked import closure. |
 
 The chart counts physical lines, including blanks, comments and imports, in `src/**/*.lean`. The tracked curve counts the repository. The reachable curve counts each project module reachable from `Main` once. Its temporary peak at `c814e7e5` and `ad147601` shows the intermediate import graph before the downstream theta imports were restored. The table of verified snapshots gives the savings after those repairs. [Per-commit measurements](progress.csv)
 
 ## What was checked
 
-Trailmark 0.9.1 parsed every file in the original archive and every file in the final checkout. Its final index contains 1,146,364 function-kind nodes and 5,008,316 edges, including syntax and containment edges. The Lean grammar reported diagnostics in 148,099 final files. We validated every module's import list against its source header and used Lean's identifier references to locate the defining modules. Lean settled which dependencies a proposed edit could remove. [Trailmark Lean frontend](https://github.com/trailofbits/trailmark/blob/7bc65b8d372675190bc821ad109d0b98a6a0f67d/docs/languages.md#lean-4)
+Trailmark 0.9.1 indexed all 162,544 final source files, reporting 1,138,201 function-kind nodes and 4,974,616 edges, including syntax and containment edges. Its Lean grammar emitted diagnostics in 146,635 files. Each module's imports were checked against its source header and the set actually loaded by Lean. A separate index of 847,720 named project theorem types at the preceding checkpoint identified candidates for reuse. Lean elaborated each call with its replacement. [Theorem-type indexer](../tools/TheoremTypes.lean) · [Trailmark Lean frontend](https://github.com/trailofbits/trailmark/blob/7bc65b8d372675190bc821ad109d0b98a6a0f67d/docs/languages.md#lean-4)
 
-Lean 4.33.1 re-elaborated the changed files and every retained caller up to `Main` in dependency order. The first round rebuilt nine modules. The second rebuilt 51 against the preceding verified cache and replayed each with `leanchecker`. In both rounds the set of project modules Lean loaded agreed exactly with the source graph. The final audit ran with the discarded compiled files outside the import path. All five explicit statements checked, each with `propext`, `Classical.choice` and `Quot.sound`. [Source checks, kernel replays and axiom output](verification.txt) · [Audit source](../tools/Audit.lean)
+Lean re-elaborated every changed module and retained caller up to `Main`. The three rounds rebuilt 9, 51 and 554 modules respectively. In the third round the kernel replayed 1,910 safe compiled declarations from the 554 rebuilt modules, and stock `leanchecker` replayed `Main`. The source builds were incremental, using the pinned Mathlib and preceding project cache for unchanged imports. All five explicit public statements passed on the normal Lake path with `propext`, `Classical.choice` and `Quot.sound`. [Verification output](verification.txt) · [Module list](replayed-modules.txt) · [Public-type audit](../tools/Audit.lean)
 
-These source rebuilds were incremental. Unchanged dependencies came from the pinned Mathlib build and the verified project cache. The downloaded project archive matched SHA-256 `953bab5386a7849527a11960f80a2fab427c49c637d6e94cc75788dd8f40196b`. The independent full-export check with con-leche was performed on the original archive. [Baseline compiled artifacts](https://huggingface.co/datasets/JackMcCarthy/riemann-hypothesis-build/tree/9036e64326acf4acfae159b96664e9708445c1d1)
+The independent con-leche checker then justified all five obligations of a separately compiled Mathlib-only challenge against the final compiled proofs. In verified mode it accepted 1,457,014 solution declaration records. A separate check of the conductor lemma accepted 54,921 records. The original archive had also passed an independent NDJSON comparison. The downloaded compiled project archive matched SHA-256 `953bab5386a7849527a11960f80a2fab427c49c637d6e94cc75788dd8f40196b`. [Independent specification](../tools/fixtures/Challenge.lean) · [Baseline compiled artifacts](https://huggingface.co/datasets/JackMcCarthy/riemann-hypothesis-build/tree/9036e64326acf4acfae159b96664e9708445c1d1)
 
 ## Repeating the measurements
 
-From a built checkout, the following commands compare the source graph with the modules in Lean's environment and regenerate the chart.
+From a built checkout, the following commands compare the source graph with Lean's environment and regenerate both charts.
 
 ```bash
 uv run --with trailmark==0.9.1 python tools/trailmark_census.py src --workers 8 > /tmp/rh-census.jsonl
 RH_AUDIT_MODULES=/tmp/rh-loaded.txt lake env lean tools/Audit.lean
 python3 tools/proof_slice.py src /tmp/rh-census.jsonl --loaded /tmp/rh-loaded.txt
+lake env lean --tstack=400000 --run tools/ReplayModules.lean docs/replayed-modules.txt
+lake env python3 tools/check_challenge.py /path/to/con-leche --jobs 8
 uv run --with matplotlib python tools/plot_progress.py
 ```
 

@@ -1,3 +1,61 @@
+Third simplification round, source checkpoint 187baa68c797a0c9848cdc32c690e975ea29bbed
+Incremental parent snapshot dcb7956869aa17d7aab013abd02712ba2b3ff89c
+Lean 4.33.1 · Trailmark 0.9.1 · con-leche 5dc36dc15b7bee891a02406b78a8ac816a47baad
+
+PASS 554 retained modules re-elaborated from source, including every retained reverse importer of the changes.
+Batch inputs are in docs/replayed-modules.txt. SHA-256 of the sorted records (olean SHA-256, two spaces, module, newline): 0c8ec13a1b3d5e8f3d655977bb9a2fcecafb39a44c42ebea8014894a27a29cc4
+Every compiled file matched its recorded digest immediately before kernel replay and after installation on the normal Lake search path.
+lake env lean --tstack=400000 --run tools/ReplayModules.lean docs/replayed-modules.txt
+Kernel replay passed for 554 modules and 1910 safe declarations.
+Overlapping theorem bodies checked under fresh names: 2. Unsafe or partial entries: 0.
+lake env leanchecker -v Main
+replaying Main
+
+Independent comparison. The trusted challenge was compiled from tools/fixtures/Challenge.lean using only the Mathlib and Lean dependency paths.
+lake env python3 tools/check_challenge.py /path/to/con-leche --jobs 24
+con-leche: accepted 51687 declarations, 5 axioms justified by the solution Main (1457014 declarations accepted) (--verified)
+con-leche: axiom riemannHypothesis justified by the solution
+con-leche: axiom riemannZeta_eq_zero_re justified by the solution
+con-leche: axiom LFunction_ne_zero_of_half_lt_re justified by the solution
+con-leche: axiom LFunction_eq_zero_re justified by the solution
+con-leche: axiom LFunction_eq_zero_re_of_isPrimitive justified by the solution
+The conductor-zero equivalence also passed an independent check restricted to that declaration and its dependencies.
+con-leche: accepted 54921 declarations (--verified)
+
+The following audit ran on the normal Lake path after both compiled files of every excluded module were set aside.
+RH_AUDIT_MODULES=/tmp/rh-loaded.txt lake env lean tools/Audit.lean
+riemannHypothesis : RiemannHypothesis
+riemannZeta_eq_zero_re : RiemannZetaZerosOnLine
+LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf
+LFunction_eq_zero_re : DirichletLZerosOnLine
+LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Before deletion, Trailmark source headers and the actual modules Lean loaded agreed precisely.
+{
+  "source_modules": 164104,
+  "source_lines": 16523021,
+  "reachable_modules": 162544,
+  "reachable_lines": 16402970,
+  "outside_modules": 1560,
+  "outside_lines": 120051
+}
+
+After deletion and promotion to the normal Lake search path, a fresh full Trailmark census again matched the Lean environment.
+{
+  "source_modules": 162544,
+  "source_lines": 16402970,
+  "reachable_modules": 162544,
+  "reachable_lines": 16402970,
+  "outside_modules": 0,
+  "outside_lines": 0
+}
+Trailmark function-kind nodes 1,138,201, edges 4,974,616, files with parser diagnostics 146,635.
+
 Second simplification round, source checkpoint a177abad69e9057ac0d118473626f53f75385695
 Incremental parent snapshot 00f2da02161e57c879de156cae2e27a59edfcb70
 Lean 4.33.1 · Trailmark 0.9.1
