@@ -2,28 +2,22 @@ import CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.Di
 import CompanionTheory.RealGroups.UnitaryAdmissibility.ArchimedeanUnitaryDual.FinalB
 import CompanionTheory.SpectralGeometry.LocalGlobalProofs.AdelicAnalysis.Imports
 import Development.AbelianVarietyTheory.Proofs.AbelianSchemeLawProofs.PrincipalPolarisationUniqueSection
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbelianSchemeFirstDeRhamStructure
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbelianSchemeHomLiftingNilpotentDividedPowers
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.ArithHilbertSamuelOfPrincipalisation
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.CmCurveGoodOutsidePrime
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.CuspidalMirabolicHolds
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.DixmierMalliavinFactorisationFromLibrary
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsMulEquiv
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.GoodChernWeil
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.GrothendieckDeformationOfLifting
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.HeckeTateFE
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.HolomorphicDiscreteSeriesHolds
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.HoweDualityRealHolds
-import Development.AutomorphicSpectrum.Proofs.GlobalProofs.ImportsBis
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.InfinitesimalEquivalenceUnitaryGroupPQ
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.JoinOutOfFive
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.KFiniteVectorsIrreducibleUnitaryUnitaryGroupPQ
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.KawamataViehwegOfNadelVanishingPair
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.KudlaSplittingSplitUnitary
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.L2ExtensionLogCanonical
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.LoceulerHolds
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.LocfinHolds
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.LogDerOneHolds
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.MetaplecticRepresentationHolds
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.SemiAbelianLieSeminegativeBis
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.SiegelToroidalIntegralHolds
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.ToroidalCompactificationHolds
@@ -38,11 +32,9 @@ import Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.T
 import Development.AutomorphicArithmetic.Foundations.BaseChangeIdentities.DefiniteNHolds
 import Development.AutomorphicArithmetic.ThetaCorrespondence.AlgebraicCharacters.AlgebraicCharacterWD
 import Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.GlnTemp
-import Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.RallisDM
 import Development.AutomorphicArithmetic.ThetaCorrespondence.GaloisRepresentations.BlochKatoLocal
 import Development.AutomorphicArithmetic.ThetaCorrespondence.GaloisRepresentations.GreenbergWiles
 import Development.AutomorphicArithmetic.ThetaCorrespondence.GaloisRepresentations.HeckeDeRham
-import Development.AutomorphicArithmetic.ThetaCorrespondence.Linnik
 import Development.AutomorphicArithmetic.ThetaCorrespondence.PrismaticDieudonne.PrismaticDieudonneHodge
 import Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.LitCharCrys
 import Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses
@@ -54,7 +46,6 @@ import Development.WeilBound.CoreStatements.AbelianHeightsDuality.PublishedTheor
 import Development.WeilBound.CoreStatements.AbelianHeightsDuality.PublishedTheoremStatements.BridgesGeo
 import Development.WeilBound.CoreStatements.AbelianHeightsDuality.PublishedTheoremStatements.BridgesRep
 import Development.WeilBound.CoreStatements.AutomorphicKernels.DeligneRibet.DeligneRibetHolds
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbelianSchemeFirstDeRhamStructure
 import Development.WeilBound.CoreStatements.AutomorphicKernels.MoriwakiBigness.MoriwakiBigTheorem.Outright
 import Development.WeilBound.CoreStatements.AutomorphicKernels.NadelVanishing.TopNSI
 import Development.WeilBound.CoreStatements.AutomorphicKernels.SiegelWeilFormula.SiegelWeilStandard.SiegelWeilStd
@@ -64,21 +55,16 @@ import Development.WeilBound.CoreStatements.PublishedTheorems.ClozelPurity.Bridg
 import Development.WeilBound.CoreStatements.PublishedTheorems.GlobalEulerCharacteristic.GlobalEulerCharOfLemmaX
 import Development.WeilBound.CoreStatements.PublishedTheorems.GlobalFiniteness.GlobalFiniteness
 import Development.WeilBound.CoreStatements.PublishedTheorems.PoitouTateDuality.PoitouTateNineTerm.PoitouTateNormalisedHolds
-import Development.WeilBound.CoreStatements.PublishedTheorems.SmoothVectorEstimates.CuspidalMultiplicityOne
 import Development.WeilBound.CoreStatements.ResolutionCharZero.PrincipalisationCharZeroClosed
 import Development.WeilBound.CoreStatements.ResolutionCharZero.ResolutionCharZero
 import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardTheoremStatements.CuspDecaySobolev
 import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardTheoremStatements.HarishChandraModules
-import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardTheoremStatements.HeckeLEntireAndNonzeroAtOne
-import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardTheoremStatements.HermitianHassePrinciple
 import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardTheoremStatements.RealMetaplecticRepresentation
 import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardTheoremStatements.SchurOrthogonalitySquareIntegrable
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.ArakelovCycleHeights.CycleHeightFormulas.CycleHeightsDirect
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.ChernDegreeComplex.ChernDegreeComplex
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.FormalAlgebraisation
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.MultiplicityOneRigidity.GelfandKazhdanDualOfRigidity
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.NefDivisors.NefRR
-import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.PoincareLelong.PoincareLelongInv
 import Development.WeilBound.CoreStatements.TotallyDisjointProducts.SLGLProductIrreducibility.TdpFill
 import Development.WeilBound.RepresentationTheoryGL.CasimirAlgebra.KugaCoordinates.ClozelCohomological
 import Development.WeilBound.RepresentationTheoryGL.ConstantTermFiniteness.CuspidalConstantTerms.FiniteOfCuspOfConstTerm
@@ -187,38 +173,17 @@ theorem hecke_l_adic_character_crystalline_of_literature (O : OpenLiteratureStat
 theorem hecke_l_adic_character_above_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.HeckeLAdicCharacterAbove :=
   GlobalTheory.HeckeAboveBridge.heckeLAdicCharacterAbove_of_potSemistable UpperTheory.Lit.heckeLAdicCharacterDeRham (hecke_l_adic_character_crystalline_of_literature O) GlobalTheory.deRham_potentiallySemistable
 
-theorem hecke_l_adic_parameter_above_of_literature (O : OpenLiteratureStatements) : _root_.GlobalTheory.Published.HeckeLAdicParameterAboveAlt :=
-  (_root_.GlobalTheory.heckeLAdicParameterAbove_of_algebraicCharacterWD_alt (algebraic_character_wd_of_literature O))
-
 theorem kawamata_viehweg_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.KawamataViehweg :=
   GlobalTheory.KVFromPair.kawamataViehweg_of_nadelVanishingPair (GlobalTheory.nefNumerics_outright) (And.left (NadelVanishingSeparation.NSI.nadelVanishingAndNonKltDivisor))
 
 theorem landherr_st_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.LandherrSt :=
   (GlobalTheory.QNorm.landherr_and_landherrSt).2
 
-theorem carU_local_global_of_literature (O : OpenLiteratureStatements) : _root_.UpperTheory.GalS.CarUAlt :=
-  (_root_.UpperTheory.GalS.ofDual_star_alt (PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne PositivityTheory.AdelicQuotientData.jacquetShalikaRigidity PositivityTheory.jumpWindows.cuspidalMultiplicityOne GlobalTheory.CompanionTheory.CuspFinGL.cuspFormsBoundedGL) O.localGlobalRow)
-
-theorem carU_above_l_of_literature (O : OpenLiteratureStatements) : _root_.UpperTheory.GalS.CarUAlt :=
-  (_root_.UpperTheory.GalS.carU_of_finite_gl_recT CuspFormAutomorphicBounds.automorphicFormsFiniteGL (local_langlands_gl_recT_exists_of_literature O) (carU_local_global_of_literature O))
-
-theorem rallis_inner_product_convergent_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.RallisInnerProductConvergent :=
-  UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm (doubling_method O) UpperTheory.Lit.Sw47.convergent UpperTheory.Lit.weilThetaConvergence
-
-theorem ray_character_artin_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.RayCharacterArtin :=
-  GlobalTheory.Published.GlobalArtinReciprocity.rayCharacterArtin GlobalTheory.globalArtinReciprocity_holds
-
-theorem regular_algebraic_purity_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.RegularAlgebraicPurity :=
-  (GlobalTheory.regularAlgebraicPurity_of_clozel PositivityTheory.Lit1.ClozelPurity.clozelPurity PositivityTheory.Rg.Cz.clozelCohomological)
-
 theorem square_integrable_segment_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.SquareIntegrableSegment :=
   PositivityTheory.Prw.squareIntegrableSegment_of (ess_square_integrable_segments_of_literature O)
 
 theorem totally_disjoint_product_irreducible_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.TotallyDisjointProductIrreducible :=
   PositivityTheory.SlGl.totallyDisjointProductIrreducible_of_parts (GlobalTheory.geometricLemma_of_filtration PositivityTheory.Prw.bernsteinZelevinskyFiniteness_holds PositivityTheory.Geo.geometricLemmaFiltration) (PositivityTheory.RgGu.segmentRepresentation) (PositivityTheory.Groth.grothendieckRingPolynomial_of_seg (PositivityTheory.RgGu.segmentRepresentation))
-
-theorem unlinked_product_irreducible_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.UnlinkedProductIrreducible :=
-  (GlobalTheory.TotDisjUnlinked.main (totally_disjoint_product_irreducible_of_literature O))
 
 theorem vol_ge_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.VolGe :=
   GlobalTheory.VolBr.volGe_of_hilbertSamuel (arith_hilbert_samuel_of_literature O) (ar_calc_of_literature O) GlobalTheory.nefNumerics_outright
@@ -334,25 +299,12 @@ theorem published_results_eigen (O : OpenLiteratureStatements) : _root_.GlobalTh
   unramifiedDoublingGL := GlobalTheory.UnramDoublingProof.unramifiedDoublingGL
   bernsteinZelevinskyFiniteness := PositivityTheory.Prw.bernsteinZelevinskyFiniteness_holds
   formalDegreeCompactDual := PositivityTheory.RgFd.B.formalDegreeCompactDual
-  bernsteinUnitaryProductIrreducible := PositivityTheory.RgUd.All.bernsteinUnitaryProductIrreducible
   geometricLemmaFiltration := GlobalTheory.geometricLemmaFiltration_holds
-  unlinkedProductIrreducible := unlinked_product_irreducible_of_literature O
-  depthZeroJacquetInjective := GlobalTheory.DepthZeroJac.depthZeroJacquetInjective
-  jacquetShalika := PositivityTheory.AdelicQuotientData.jacquetShalika
-  automorphicFormsFiniteGL := CuspFormAutomorphicBounds.automorphicFormsFiniteGL
-  localGlobalAboveL := carU_above_l_of_literature O
-  regularAlgebraicPurity := regular_algebraic_purity_of_literature O
   globalArtinReciprocity := GlobalTheory.globalArtinReciprocity_holds
-  heckeLAdicParameterAbove := hecke_l_adic_parameter_above_of_literature O
-  deRhamPotSemistable := GlobalTheory.deRham_potentiallySemistable
   harishChandraFinite := PositivityTheory.RgHf.harishChandraFinite
   greenRegularCharacters := PositivityTheory.Stage1.PM.greenRegularCharacters
   zelevinskyPolynomialRing := zelevinsky_polynomial_ring_of_literature O
   rayClassFieldSt := PositivityTheory.Stage1.PM.rayClassFieldSt
-  rayCharacterArtin := ray_character_artin_of_literature O
-  genericUnitaryDualGL := PositivityTheory.Gud.Fin.genericUnitaryDualGL_holds
-  standardCosocleGL := standard_cosocle_gl_of_literature O
-  cheb := GlobalTheory.Published.cheb_holds
   discreteSeriesCover := CompanionTheory.RgExh.discreteSeriesCover
   harishChandraModules := PositivityTheory.Stage1.PM.harishChandraModules
   casselmanWallach := PositivityTheory.CWB.casselmanWallach
@@ -381,54 +333,21 @@ theorem published_results_eigen (O : OpenLiteratureStatements) : _root_.GlobalTh
   localEulerChar := GlobalTheory.Laid.loceuler_holds
 
 theorem published_results_first (O : OpenLiteratureStatements) : GlobalTheory.FunPr.ThetaLocalInputs where
-  greenSeriesSt := green_series_st_of_literature O
-  linnik := UpperTheory.Lit.linnik
-  complexMultiplicationJSt := GlobalTheory.CompanionTheory.Published.complexMultiplicationJ
-  cuspidalMirabolic := GlobalTheory.cuspidalMirabolic_holds
-  weylBranching := PositivityTheory.Stage1.PM.weylBranching
-  bernsteinUnitaryProductIrreducible := PositivityTheory.RgUd.All.bernsteinUnitaryProductIrreducible
-  zelevinskyPolynomialRing := zelevinsky_polynomial_ring_of_literature O
-  bernsteinZelevinskyFiniteness := PositivityTheory.Prw.bernsteinZelevinskyFiniteness_holds
-  cuspTraceClass := cusp_trace_class_of_literature O
-  flathFactorisation := flath_factorisation_of_literature O
   weilSiegelFormulaUnitary := UpperTheory.Lit.Sw47.weilUnitary
-  rallisInnerProductConvergent := rallis_inner_product_convergent_of_literature O
   doublingMethod := doubling_method O
   unramifiedDoublingGL := GlobalTheory.UnramDoublingProof.unramifiedDoublingGL
-  hermitianLocalGlobal := PositivityTheory.Stage1.PM.hermitianLocalGlobal
-  quadraticClassFieldTheory := PositivityTheory.Stage1.PM.quadraticClassFieldTheory
-  borelCasselman := PositivityTheory.Stage1.PM.borelCasselman
-  radfordShufflePolynomial := PositivityTheory.Stage1.PM.radfordShufflePolynomial
-  dixmierMalliavinFactorisation := GlobalTheory.dixmierMalliavinFactorisation_fromLibrary
-  schurOrthogonalitySquareIntegrable := PositivityTheory.Stage1.PM.schurOrthogonalitySquareIntegrable
-  heckeLPartialContinuation := PositivityTheory.Stage1.PM.heckeLPartialContinuation
-  logDerOne := GlobalTheory.LogDerOneProof.logDerOne_holds
   kFiniteVectorsUnitary := GlobalTheory.KFinLinkPort.kFiniteVectors_irreducibleUnitary_unitaryGroupPQ
-  discreteSeriesLowestKType := PositivityTheory.Prw.discreteSeriesLowestKType_holds
-  holomorphicDiscreteSeries := GlobalTheory.HolDS.holomorphicDiscreteSeries_holds
-  gKGlobalisation := GlobalTheory.gkGlobalisation_holds
   cuspBounded := PositivityTheory.Stage1.PM.cuspBounded
   strongApproxSU := GlobalTheory.CompanionTheory.Hypotheses₂.strongApproxSU
-  heckeLEntireAndNonzeroAtOne := PositivityTheory.Stage1.PM.heckeLEntireAndNonzeroAtOne
   realMetaplecticRepresentation := PositivityTheory.Stage1.PM.realMetaplecticRepresentation
   cuspDecayBound := GlobalTheory.CuspGeo.cuspDecayBound
-  gLHoweDuality := PositivityTheory.Stage1.PM.gLHoweDuality
-  kudlaSplittingSplitUnitary := GlobalTheory.kudlaSplittingSplitUnitary
-  metaplecticRepresentation := GlobalTheory.metaplecticRepresentation_holds
   harishChandraModules := PositivityTheory.Stage1.PM.harishChandraModules
   discreteSeriesCover := CompanionTheory.RgExh.discreteSeriesCover
-  idealInvariantsOneOrbitSt := PositivityTheory.Prw.idealInvariantsOneOrbitSt_holds
-  hermitianHassePrinciple := PositivityTheory.Stage1.PM.hermitianHassePrinciple
-  stoneVonNeumann := PositivityTheory.Stage1.PM.stoneVonNeumann
   discreteSeriesUpqExists := CompanionTheory.RgDs.B.discreteSeriesUpqExists
-  formalDegreeCompactDual := PositivityTheory.RgFd.B.formalDegreeCompactDual
-  thetaRationalInvariance := PositivityTheory.Stage1.PM.thetaRationalInvariance
   discreteSeriesHermitianUnique := PositivityTheory.Prw.discreteSeriesHermitianUnique_holds
-  discreteSeriesExists := CompanionTheory.RgDs.B.discreteSeriesExists
   harishChandraFinite := PositivityTheory.RgHf.harishChandraFinite
   cuspRapidDecay := GlobalTheory.RapidDecay.cuspRapidDecay
   weilRepresentationUnitaryPair := GlobalTheory.weilRepresentationUnitaryPair
-  discreteSeriesCoverExists := CompanionTheory.RgDs.B.discreteSeriesCoverExists
   cuspDecaySobolev := PositivityTheory.Stage1.PM.cuspDecaySobolev
   casselmanWallach := PositivityTheory.CWB.casselmanWallach
   howeDualityReal := GlobalTheory.howeDualityReal_holds
@@ -466,7 +385,6 @@ theorem published_results_arithmetic (O : OpenLiteratureStatements) : GlobalTheo
   q18 := GlobalTheory.formalAlgebraisation
 
 /-- Combine theta matching, the covolume bound and the automorphic window. -/
-
 theorem every_character_of_literature_of_vWin (O : OpenLiteratureStatements)
     (hV : UpperTheory.Top.VWin) : UpperTheory.EveryCharacter := by
   have matching := theta_integrals_agree_and_local_matching_of_literature O
