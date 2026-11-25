@@ -13,7 +13,7 @@ import Development.AbelianVarietyTheory.Proofs.DivisorProofs.GrothendieckDeforma
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.HeckeTateFE
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.HolomorphicDiscreteSeriesHolds
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.HoweDualityRealHolds
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsTailTer
+import Development.AutomorphicSpectrum.Proofs.GlobalProofs.ImportsBis
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.InfinitesimalEquivalenceUnitaryGroupPQ
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.JoinOutOfFive
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.KFiniteVectorsIrreducibleUnitaryUnitaryGroupPQ
@@ -54,7 +54,7 @@ import Development.WeilBound.CoreStatements.AbelianHeightsDuality.PublishedTheor
 import Development.WeilBound.CoreStatements.AbelianHeightsDuality.PublishedTheoremStatements.BridgesGeo
 import Development.WeilBound.CoreStatements.AbelianHeightsDuality.PublishedTheoremStatements.BridgesRep
 import Development.WeilBound.CoreStatements.AutomorphicKernels.DeligneRibet.DeligneRibetHolds
-import Development.WeilBound.CoreStatements.AutomorphicKernels.DualAbelianScheme.AbelianDeRhamDuality.AbelianDeRhamDuality
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbelianSchemeFirstDeRhamStructure
 import Development.WeilBound.CoreStatements.AutomorphicKernels.MoriwakiBigness.MoriwakiBigTheorem.Outright
 import Development.WeilBound.CoreStatements.AutomorphicKernels.NadelVanishing.TopNSI
 import Development.WeilBound.CoreStatements.AutomorphicKernels.SiegelWeilFormula.SiegelWeilStandard.SiegelWeilStd
@@ -75,7 +75,7 @@ import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardThe
 import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardTheoremStatements.SchurOrthogonalitySquareIntegrable
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.ArakelovCycleHeights.CycleHeightFormulas.CycleHeightsDirect
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.ChernDegreeComplex.ChernDegreeComplex
-import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.FormalAlgebraisation.Development
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.FormalAlgebraisation
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.MultiplicityOneRigidity.GelfandKazhdanDualOfRigidity
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.NefDivisors.NefRR
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.PoincareLelong.PoincareLelongInv
@@ -176,7 +176,7 @@ theorem green_series_st_of_literature (O : OpenLiteratureStatements) : GlobalThe
   PositivityTheory.Prw.greenSeriesSt_of PositivityTheory.Stage1.PM.greenCuspidal
 
 theorem grothendieck_deformation_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.GrothendieckDeformation :=
-  GlobalTheory.Published.grothendieckDeformation_of_lifting PositivityTheory.DualRT.abelianDeRham GlobalTheory.abelianScheme_hom_lifting_nilpotent_dividedPowers
+  GlobalTheory.Published.grothendieckDeformation_of_lifting GlobalTheory.abelianDeRham GlobalTheory.abelianScheme_hom_lifting_nilpotent_dividedPowers
 
 theorem grothendieck_messing_of_literature (O : OpenLiteratureStatements) : GlobalTheory.Published.GrothendieckMessing :=
   GlobalTheory.Published.GrothendieckDeformation.grothendieckMessing (grothendieck_deformation_of_literature O)
@@ -359,7 +359,7 @@ theorem published_results_eigen (O : OpenLiteratureStatements) : _root_.GlobalTh
   weilRepresentationUnitaryPair := GlobalTheory.weilRepresentationUnitaryPair
   discreteSeriesExists := CompanionTheory.RgDs.B.discreteSeriesExists
   discreteSeriesClassification := CompanionTheory.RgExh.discreteSeriesClassification
-  strongApproxSU := GlobalTheory.StrongApproxSUProof.strongApproxSU
+  strongApproxSU := GlobalTheory.CompanionTheory.Hypotheses₂.strongApproxSU
   siegelWeilUnitaryConvergent2 := GlobalTheory.CompanionTheory.SW.siegelWeilUnitaryConvergent
   harishChandraAnalyticity := GlobalTheory.CompanionTheory.Hypotheses₂.harishChandra_analyticity_density
   cuspTraceClass := cusp_trace_class_of_literature O
@@ -408,7 +408,7 @@ theorem published_results_first (O : OpenLiteratureStatements) : GlobalTheory.Fu
   holomorphicDiscreteSeries := GlobalTheory.HolDS.holomorphicDiscreteSeries_holds
   gKGlobalisation := GlobalTheory.gkGlobalisation_holds
   cuspBounded := PositivityTheory.Stage1.PM.cuspBounded
-  strongApproxSU := GlobalTheory.StrongApproxSUProof.strongApproxSU
+  strongApproxSU := GlobalTheory.CompanionTheory.Hypotheses₂.strongApproxSU
   heckeLEntireAndNonzeroAtOne := PositivityTheory.Stage1.PM.heckeLEntireAndNonzeroAtOne
   realMetaplecticRepresentation := PositivityTheory.Stage1.PM.realMetaplecticRepresentation
   cuspDecayBound := GlobalTheory.CuspGeo.cuspDecayBound
@@ -440,10 +440,10 @@ theorem published_results_arithmetic (O : OpenLiteratureStatements) : GlobalTheo
   p2 := vol_ge_of_literature O
   p3 := vol_nef_of_literature O
   p4 := ar_calc_of_literature O
-  p5 := PositivityTheory.DualRT.abelianDeRham
+  p5 := GlobalTheory.abelianDeRham
   p8 := PositivityTheory.Stage1.PM.rayClassFieldSt
   p12 := GlobalTheory.SS.semistableReductionSt
-  p13 := GlobalTheory.StrongApproxSUProof.strongApproxSU
+  p13 := GlobalTheory.CompanionTheory.Hypotheses₂.strongApproxSU
   p14 := green_series_st_of_literature O
   p16 := GlobalTheory.GoodMetric.goodChernWeil
   p19 := landherr_st_of_literature O
@@ -463,7 +463,7 @@ theorem published_results_arithmetic (O : OpenLiteratureStatements) : GlobalTheo
   q13 := GlobalTheory.Published.serreHolomorphicSections_holds
   q15 := NadelVanishingSeparation.NSI.nadelVanishingAndNonKltDivisor
   q16 := PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisation_closed
-  q18 := PositivityTheory.FormalThickening.formalAlgebraisation
+  q18 := GlobalTheory.formalAlgebraisation
 
 /-- Combine theta matching, the covolume bound and the automorphic window. -/
 

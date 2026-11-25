@@ -13,7 +13,7 @@ open GlobalTheory.Mem.LiteralAutomorphy
 
 private theorem literature_cm (O : OpenLiteratureStatements) : LiteratureCMHypothesis where
   gm := grothendieck_deformation_of_literature O
-  dr := PositivityTheory.DualRT.abelianDeRham
+  dr := GlobalTheory.abelianDeRham
   dual := GlobalTheory.abelianDualCrystal_of_dual_of_smoothLift GlobalTheory.dualAbelianScheme
     GlobalTheory.SmoothLift.crystallineSmoothLift_of_relations
   per := GlobalTheory.PeriodFamily.periodComparison_holds
