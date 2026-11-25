@@ -1,11 +1,15 @@
-import Development.WeilBound.RepresentationTheoryGL.DiscreteSeries.DiscreteSeriesCovers.DiscreteSeriesCoverExists
+import CompanionTheory.RealGroups.FormalDegrees.ArchimedeanFormalDegrees.ExplicitFunctionSquareIntegrable
+import CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.EquivariantSections.KeyIdentityHolds
+import CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.HilbertSpaceModels.HilbertSpaceRealisationHolds
+import Development.WeilBound.RepresentationTheoryGL.FormalDegree.FormalDegreeHilbert.NormIndOfSteps
 
 namespace PositivityTheory.RgFd.B
 
-open PositivityTheory.RgDs
+theorem fdAll : FdAll :=
+  fdAll_of_norm CompanionTheory.RgFd.psiNorm CompanionTheory.RgDs.K.key_identity_holds
+    CompanionTheory.RgDs.Hilb.hilbert_space_realisation_holds
 
-theorem fdAll : FdAll := fdAll_of_key K.key_identity_holds Hilb.hilbert_space_realisation_holds
-
-theorem formalDegreeCompactDual : GlobalTheory.Published.FormalDegreeCompactDual := realMetaplectic_of_forall fdAll
+theorem formalDegreeCompactDual : GlobalTheory.Published.FormalDegreeCompactDual :=
+  realMetaplectic_of_forall fdAll
 
 end PositivityTheory.RgFd.B
