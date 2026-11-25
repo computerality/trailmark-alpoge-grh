@@ -4,7 +4,6 @@ import ReciprocityTheory.ReductiveGroups.DiscreteSeries.DiscreteSeriesExistence.
 import ReciprocityTheory.ReductiveGroups.DiscreteSeries.DiscreteSeriesExistence.BridgeExpK
 import ReciprocityTheory.ReductiveGroups.DiscreteSeries.DiscreteSeriesExistence.InfCharDataA
 import ReciprocityTheory.ReductiveGroups.DiscreteSeries.AnalyticVectors.Unitary
-import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.ComplexNormedInstanceCompat
 
 noncomputable section
 
@@ -17,8 +16,13 @@ open ReciprocityTheory.ChartRestriction.DS
 theorem hloweq_transfer {n : ℕ} {ε : Fin n → Bool} {Λ : Fin n → ℝ} (A : L2 ε →ₗ[ℂ] L2 ε)
     (hAK : ∀ k ∈ Kset ε, ∀ x, A (rreg ε k x) = rreg ε k (A x)) {S : Submodule ℂ (L2 ε)}
     (hinj : ∀ w ∈ S, A w = 0 → w = 0) (hS : Formalism.MainNotions.S.IsKTypeOf ε (rreg ε) Λ S) :
-    Formalism.MainNotions.S.IsKTypeOf ε (rreg ε) Λ (S.map A) :=
-  _root_.UpperTheory.Reformulated.B.Re3.hloweq_transfer A hAK hinj hS
+    Formalism.MainNotions.S.IsKTypeOf ε (rreg ε) Λ (S.map A) := by
+  apply ICD.ktype_map S A (hS := le_rfl) (h := hS)
+  · intro x hx y hy hxy
+    exact sub_eq_zero.mp (hinj _ (S.sub_mem hx hy) (by rw [map_sub, hxy, sub_self]))
+  · exact fun g hg x _ => hAK g hg x
+  · intro g hg x hx
+    exact hS.2.1 g ((mir_Kset_eq ε).symm ▸ hg) x hx
 
 theorem hloweq_brIdx {n : ℕ} (c : Fin n → Fin n → ℕ) :
     brIdxSum (∑ a, ∑ b, (c a b : ℝ) • Formalism.REAL.root a b) =
