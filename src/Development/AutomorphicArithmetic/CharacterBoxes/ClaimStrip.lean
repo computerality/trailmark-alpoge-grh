@@ -7,19 +7,15 @@ namespace Claim
 
 theorem factor_ne_zero {M : ℕ} (ψ : DirichletCharacter ℂ M) {s : ℂ} (hs : 0 < s.re) (p : ℕ)
     (hp : p.Prime) : (1 : ℂ) - ψ p * (p : ℂ) ^ (-s) ≠ 0 := by
-  intro h
-  have h1 : ψ p * (p : ℂ) ^ (-s) = 1 := by linear_combination -h
-  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
-  have hpow : ‖(p : ℂ) ^ (-s)‖ < 1 := by
-    rw [Complex.norm_natCast_cpow_of_pos hp.pos, Complex.neg_re]
-    exact Real.rpow_lt_one_of_one_lt_of_neg hp1 (by linarith)
-  have hn : ‖ψ p * (p : ℂ) ^ (-s)‖ < 1 := by
+  -- The term subtracted from 1 has norm at most p^(-Re s), strictly below 1.
+  have hsmall : ‖ψ p * (p : ℂ) ^ (-s)‖ < 1 := by
     rw [norm_mul]
-    calc ‖ψ p‖ * ‖(p : ℂ) ^ (-s)‖ ≤ 1 * ‖(p : ℂ) ^ (-s)‖ := by
-          gcongr; exact ψ.norm_le_one _
-      _ < 1 := by rw [one_mul]; exact hpow
-  rw [h1, norm_one] at hn
-  exact lt_irrefl _ hn
+    apply mul_lt_one_of_nonneg_of_lt_one_right (ψ.norm_le_one _) (norm_nonneg _)
+    rw [Complex.norm_natCast_cpow_of_pos hp.pos, Complex.neg_re]
+    exact Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast hp.one_lt) (neg_lt_zero.mpr hs)
+  intro h
+  rw [← sub_eq_zero.mp h, norm_one] at hsmall
+  exact hsmall.false
 
 theorem prim_zero {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) [NeZero χ.conductor] {s : ℂ}
     (hs0 : 0 < s.re) (hs1 : s.re < 1) (h : DirichletCharacter.LFunction χ s = 0) :
@@ -57,21 +53,25 @@ theorem prim_reflect {M : ℕ} [NeZero M] (ψ : DirichletCharacter ℂ M) (hψ :
   rw [DirichletCharacter.LFunction_eq_completed_div_gammaFactor ψ⁻¹ (1 - s) (Or.inl ht0'), fe,
     zero_div]
 
+/-- A primitive zero left of the line reflects to a forbidden zero on the right. -/
+private theorem primitive_zero_on_line (h : HalfPlane) {M : ℕ} [NeZero M]
+    (ψ : DirichletCharacter ℂ M) (hψ : ψ.IsPrimitive) {s : ℂ}
+    (hs0 : 0 < s.re) (hs1 : s.re < 1) (hz : DirichletCharacter.LFunction ψ s = 0) :
+    s.re = 1 / 2 := by
+  have hs : s ≠ 1 := fun e => by simp [e] at hs1
+  rcases lt_trichotomy s.re (1 / 2) with hleft | hon | hright
+  · have hs0' : s ≠ 0 := fun e => by simp [e] at hs0
+    have hreflected := prim_reflect ψ hψ hs0 hs1 hz
+    exact absurd hreflected (h M ψ⁻¹ (1 - s) (by rw [sub_re, one_re]; linarith)
+      (Or.inr fun e => hs0' (sub_eq_self.mp e)))
+  · exact hon
+  · exact absurd hz (h M ψ s hright (Or.inr hs))
+
 theorem strip (h : HalfPlane) : Strip := by
-  unfold HalfPlane at h
   intro N _ χ s hs0 hs1 hz
-  have hs : s ≠ 1 := fun e => by rw [e, Complex.one_re] at hs1; exact lt_irrefl _ hs1
-  have hs0' : s ≠ 0 := fun e => by rw [e, Complex.zero_re] at hs0; exact lt_irrefl _ hs0
-  rcases lt_trichotomy s.re (1 / 2) with hlt | heq | hgt
-  · exfalso
-    haveI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
-    have hp := prim_zero χ hs0 hs1 hz
-    have hr := prim_reflect χ.primitiveCharacter χ.primitiveCharacter_isPrimitive hs0 hs1 hp
-    have ht : (1 : ℂ) - s ≠ 1 := fun e => hs0' (sub_eq_self.mp e)
-    exact h χ.conductor χ.primitiveCharacter⁻¹ (1 - s)
-      (by rw [Complex.sub_re, Complex.one_re]; linarith) (Or.inr ht) hr
-  · exact heq
-  · exact absurd hz (h N χ s hgt (Or.inr hs))
+  have : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
+  exact primitive_zero_on_line h χ.primitiveCharacter χ.primitiveCharacter_isPrimitive
+    hs0 hs1 (prim_zero χ hs0 hs1 hz)
 
 theorem zeta (h : HalfPlane) : Zeta :=
   Formalism.VW.rh_of_right fun s hs hs1 => by
