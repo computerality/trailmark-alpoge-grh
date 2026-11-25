@@ -1,4 +1,11 @@
 import Main
+import Lean
+
+-- Save the modules Lean actually loaded when comparing a Trailmark census.
+run_cmd do
+  if let some path ← IO.getEnv "RH_AUDIT_MODULES" then
+    let names := (← Lean.getEnv).allImportedModuleNames.map (·.toString)
+    IO.FS.writeFile path (String.intercalate "\n" names.toList ++ "\n")
 
 -- Check the endpoints against Mathlib's functions without using the project's proposition aliases.
 #check (riemannHypothesis : RiemannHypothesis)

@@ -7,3 +7,11 @@ ed9ec107,Derive RH once from symmetry of completed zeta,175187,17374158,175187,1
 343b1a66,Assemble the theta argument from its underlying theorems,175187,17373450,165089,16641840
 bf5d474c,Expose the five conclusions from one nonvanishing theorem,175187,17373458,165081,16641514
 453b6a38,Prune modules outside the verified Main import closure,165081,16641514,165081,16641514
+1f06e82f,Share the Hilbert lowest-weight proof through equivariant K-type transfer,165081,16641302,165079,16633975
+c814e7e5,Build the theta grid and patching hypotheses from their defining results,165081,16641220,162303,16372044
+ad147601,Use the same discrete-series model for existence and formal degree,165081,16641224,162288,16371012
+74501ec8,Import the four arithmetic dependencies used by the theta assembly,165081,16641228,164402,16575357
+53818160,Expose the four window bounds and drop the duplicate local-depth derivation,165081,16641219,164400,16575183
+4c3a022a,Narrow the height and crystalline comparison proofs to the lemmas they use,165081,16641021,164107,16523420
+ddf7642e,Share the theta hypotheses with the automorphic window,165081,16641059,164103,16523168
+a177abad,Remove 978 modules outside the checked RH and Dirichlet GRH imports,164103,16523168,164103,16523168

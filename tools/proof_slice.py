@@ -9,6 +9,7 @@ cli.add_argument("src", type=Path)
 cli.add_argument("census", type=Path)
 cli.add_argument("--root", default="Main")
 cli.add_argument("--outside", type=Path, help="write the project-relative paths outside the closure")
+cli.add_argument("--loaded", type=Path, help="compare the closure with the module list from tools/Audit.lean")
 args = cli.parse_args()
 
 imports = {}
@@ -47,6 +48,11 @@ while todo:
         reachable.add(name)
         todo.extend(dep for dep in imports[name] if dep in files)
 outside = files.keys() - reachable
+if args.loaded:
+    loaded = {n for n in args.loaded.read_text().splitlines() if n.partition(".")[0] in local_roots}
+    if loaded != reachable:
+        raise ValueError(f"Source/Lean mismatch. Missing in Lean: {sorted(reachable - loaded)[:10]}. "
+                         f"Only in Lean: {sorted(loaded - reachable)[:10]}.")
 if args.outside:
     with args.outside.open("w") as out:
         for name in sorted(outside):

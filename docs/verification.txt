@@ -1,3 +1,93 @@
+Second simplification round, source checkpoint a177abad69e9057ac0d118473626f53f75385695
+Incremental parent snapshot 00f2da02161e57c879de156cae2e27a59edfcb70
+Lean 4.33.1 · Trailmark 0.9.1
+Every changed module retained by Main and every retained reverse importer was re-elaborated from source.
+Each line below records successful Lean elaboration and kernel replay (leanchecker -v MODULE).
+The SHA-256 digest identifies the rebuilt .olean replayed by the kernel and installed for the final audit.
+
+elaboration_s   replay_s   olean_sha256   module
+          7.4       24.3   e3325607b9d3948bad54b2fc993fb813a2130d4873c0a9e2c4ecb4441790cbc9   CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.HilbertSpaceModels.HilbertLowestWeightOfInputs
+          3.0       16.1   f6b0f29913bdd66303b6af620e30900d238d47489ee127fffd0baa2005c92b59   CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.HilbertSpaceModels.HilbertSpaceRealisationHolds
+          4.9       16.5   39e9b990cab8c473ca0534d9d9a008aef16eab82a510f1ac233818f81c5dfe09   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.BocksteinBaseChange.CstSmoothOfEtSide
+          3.0       15.9   3e31791d8ae4e03e38a4b889684d5d122c8c8db2f064e30f6ba981c73fcaf110   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.BocksteinBaseChange.AdicCyclicCup.LAdicPassageNarrowDuality
+         13.2       25.8   8bb3346019aef78bc08b0a898f851240afbf439a89b6387cf4aae0a606afd083   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.TeichmullerRootsUnity.TUnit
+          4.1       16.6   09eb84152696ed5f369189a578832a1a36921d54f376a45ae7660644b9df4cd0   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.BocksteinBaseChange.EtMapP
+         10.8       21.4   395bb407af0cd31c623c7effad413fdba7d018043f782c51b36abc1961ced822   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.TeichmullerRootsUnity.RootsUnityPullback.MmPull
+         17.3       25.1   4b219bed72569a08b6d7921947138ceb6eff6dd7af91fa7e6ca2682a0ac2d73a   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.TeichmullerRootsUnity.BInEx
+         17.9       27.5   29a6a15287ef8d75ec422b47216b485f31ddb95d951db719f58432d355c12b91   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.BocksteinBaseChange.LimitBilinearCup.LimOneExAlt
+          4.1       14.4   ea8417ee5c5c276917b471155fc660d8717d55ab39d57c99961de21544478ee3   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.TeichmullerRootsUnity.RootsUnityPullback.IsMuMmG
+          3.7       15.3   ba4358d4a719d3f79238e186e9200abe6b6144affedc037c544000c236ac7b82   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.BocksteinBaseChange.CstSmoothOfP
+          4.7       15.9   502506dae80da854c1eb24a7717dde95d9138716ac125a354d402e3f7262037f   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.TeichmullerRootsUnity.EndExOf
+         21.6       30.7   eb43cdc238a6ea9192135fcada91eb07a3b47277725f82a28956f9d9ea2fc43b   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.TeichmullerRootsUnity.PinFixed
+          3.3       14.4   63aadaaaae883a5c28e7906a5b77b663fa8ed40b3771c5a20105b73e066dd97e   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.HodgeTateResidues.HtOf
+          3.9       15.3   2d15b4fe29be695f1c65d258da2f6bd3eaf84d350894c80a4813063aaab6311f   GroundTheory.HeightsAndTheta.Heights.LocalFiniteness.KeyFormulaVanishingCechMultInvariants
+          3.3       16.3   b25343eaf711919985c8693c2733a0e4ab806dbe1cd83fab40653235098da7fd   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.HodgeTateResidues.HodgeTateComparisonSmoothProjective
+          4.3       16.0   27bd74e4444f1c37ea9a4f5286d755ffabbf11700b32a8940491a8b5bf6f2d15   Development.WeilBound.CoreStatements.AutomorphicKernels.MoriwakiBigness.MoriwakiBigTheorem.HSChain
+          3.6       15.2   ba1bf31286816e515100cd76366e386c77f614427e22bea1991614d5c3b08c03   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.BocksteinBaseChange.CstSmooth2
+          3.8       15.2   fd3f761a77289237caadd37829a10f68968743fb78449f2efcce79a1e5efd4ec   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.TeichmullerRootsUnity.EndEx
+          4.9       14.7   40d5c475d3ba308a955a21b40819fe39f1fce7181cb85dce1ffc7d0689255bf7   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.BocksteinBaseChange.OutBridge
+          3.6       16.7   cca50af449e4acca5997debed40469645afe32e351c296bd9a9e361447ff0b47   Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.BocksteinBaseChange.CstSmoothOfSide
+          3.6       18.4   da2eb2138c86c5ef7a3d231b6aa029bdc58aee488d315374dba29cf0faf828cb   Development.WeilBound.RepresentationTheoryGL.DiscreteSeries.DiscreteSeriesCovers.FdTopB
+          4.3       17.6   0bb6433e20793e9dbc214d37c9a1289c9821e34db14eaa4618eb501f99069ae7   CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.KTypesAbove
+          5.5       17.3   14f8cf9087ab2abc7042719f8ba421b95e3b8cb65c769a1371dcd3348767b1bf   CompanionTheory.SpectralGeometry.LocalGlobalProofs.StableLattices.ContinuousUnitsRenSymm
+          4.1       17.8   8be916d15667e7ac47540133f6e77ed73eff264c75b3cdf89cb90abe3767ee36   CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.DiscreteSeriesExhaustion.Development
+          4.2       17.4   ef63d46e1533271e067048558b16d189b51f7a15d4fe28a7eb2801cbb2c95afa   CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.DiscreteSeriesExhaustion.SimpleDistinctness.ClassLit
+          5.0       17.7   2407699cce0cbf0c5a8d2858213b1d75223f256b83266a0b7a87958c58603d51   CompanionTheory.SpectralGeometry.LocalGlobalProofs.StableLattices.HasCharOfScalChar
+          4.4       16.5   ce01782d3ec15c1e41bc20457019eff3b16d2045d14e52a84e593d34fe742fc5   CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.DiscreteSeriesExhaustion.SimpleDistinctness.ExhaustionFiniteLength
+          4.6       18.4   0d6cfac990b721aedb249d86313267bb85786039633d72d8208fb09e3f141612   CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.DiscreteSeriesExhaustion.DsExhaust
+          6.4       23.0   2c53ee3e7357acc67a2e2e36ea1ec259bc2e9a3121b62b871b5b3eaa1efdca23   Development.WeilBound.CoreStatements.AutomorphicKernels.MoriwakiBigness.MoriwakiBigTheorem.Outright
+         13.3       33.4   e318d8350effe555eaa9d9260b77a755db11f72eb146a0265c4834346b9194e5   Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.MemLevelOfLocalDepth
+          9.8       34.4   d95a6226233905bd5224fe42cd47229b84399a220fcb727109c81845499e7449   Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.PublishedHypothesesFromPatching
+         11.0       33.6   1ec9d18104a0ac9c90ecfc39cacedf65e7095bf237ac89c756f6db27f6f09313   Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.UnitaryThreeInputsOfLiterature
+         15.2       34.4   1a153ef7871b0cc3de5d46f9b66d022c942d2333bc5a480f6e998d2cab4b9146   Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.DnEnds
+         23.8       35.7   9c411a7017f8effd33cb3edc149876b91abaf145aff8dbef48d0e5bbd957111c   Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.DnEndsTop
+         18.8       33.4   a024e028b082d6794c9f51e825bb9917c95169ccd4954e0f55939f1a7b61bded   Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LinkedUnlE
+         19.3       24.1   f4bb71ba809af4d84bbc8061b3f50897a0f8c8c4f9301983bc5c285f80c860f4   Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.WindowBoundOfLiteratureLevel
+          6.5       27.3   3e17a6163b1d58962cebebb33d78a5bec75728368966d14d2be9b072200822f4   Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.CrystallineTowers.ClosedHT
+         10.1       21.5   b51e561e3d2b4080d6cfd0e7facef32e2affb02aaac8741acd10fe5814344c1f   Development.AutomorphicArithmetic.CommutativeAlgebra.EtaleCohomology.CIn
+          6.7       19.4   615e8b8eb21673682cd3ed0db6fdfc61cd8a130c7a94e7bf6a6a56d326aba905   Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.CrystallineTowers.Closed
+         13.6       25.8   de4d6b7359d27331eef0a3e30beb0d0a7ed284edd46c513d4ee17701b6989f89   Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.PAdicWittLattices.TraceSplitHolds
+          8.9       22.2   4482682a50097aefbc374f5adb4a396d623aa6a595a7c5960421f189b85a05ed   Development.AutomorphicArithmetic.CommutativeAlgebra.EtaleCohomology.SmoothModelCrystalline
+         23.6       33.5   bbd3406fd65af1e4da798201f9fb56a9f4ca1f279a9da7f4259ea94bb0267a92   Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses
+         38.5       41.7   252b2830f5923b34d5754e9dbe20011efe6e0f4dd06dccfadd35116769835246   Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin
+         29.8       40.4   7dfb77b4452791c365aa98d6aac0686121dcc57515571b6aa8aa033701d98115   Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow
+         11.2       23.1   f0573794a59794301222b34ed6733d2cc1b1b9ff50d85c49e0b12259c5317409   Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.GeometricRealizationOfWeightOne
+         11.1       23.8   c127eae6a727f812b3f0854e5292789bf966288b819cace33878d6835dfe3668   Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.WeightOneGeometricRealization
+         12.1       26.3   cd421cb6cd5b6e9bd842a1fc2a087e6a412214482c33eccc625a8b50e4e4b1e4   Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GaloisRepresentationsOfThetaLift
+         13.1       27.1   ddb8477f3a7b89bc2cf47702d04c33efb97662f3a89afffbc5ec067ab047a8b7   Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.RowSrc
+         30.8       44.4   f9b642aeec13eb6b2729a05d57f9ada430b8654518b70a671a8d5d83714ad45e   Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion
+         34.2       45.7   d84a4dfe5344f8d3aa56bb8bd35f9188f207283b79aa6d9b8aa224f40f5ed966   Main
+
+PASS 51 source elaborations, 51 matching kernel replays.
+
+After pruning, using the project library on the normal Lake search path:
+RH_AUDIT_MODULES=/tmp/rh-loaded.txt lake env lean tools/Audit.lean
+riemannHypothesis : RiemannHypothesis
+riemannZeta_eq_zero_re : RiemannZetaZerosOnLine
+LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf
+LFunction_eq_zero_re : DirichletLZerosOnLine
+LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Trailmark per-file census, exact source/header comparison and Lean environment comparison:
+{
+  "source_modules": 164103,
+  "source_lines": 16523168,
+  "reachable_modules": 164103,
+  "reachable_lines": 16523168,
+  "outside_modules": 0,
+  "outside_lines": 0
+}
+
+Before pruning, the Lean environment also matched the import closure exactly:
+EXACT MATCH: Lean loaded all 164,103 predicted project modules. All 978 modules proposed for removal are outside this environment.
+PASS: all five explicit types and all five axiom lists agree with the previous verified checkpoint.
+
+First simplification round
 Lean 4.33.1 source recompilation
 PASS Formalism.GammaFactorNonvanishing.RhOfRight 2.9 seconds
 PASS Development.AutomorphicArithmetic.CharacterBoxes.ClaimStrip 2.8 seconds
