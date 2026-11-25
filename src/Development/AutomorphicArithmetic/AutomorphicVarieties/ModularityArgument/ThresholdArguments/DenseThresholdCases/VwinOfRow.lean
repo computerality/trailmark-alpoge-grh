@@ -1,9 +1,6 @@
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbelianDualCrystalOfHyp
-import Development.AbelianVarietyTheory.Proofs.DivisorProofs.CrystallineSmoothLiftOfRelations
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsSideExtra
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.PeriodComparisonHolds
 import Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.WindowBoundOfLiteratureLevel
-import Development.AutomorphicArithmetic.Foundations.LocalLanglands.LocalCentralUnits.RecTExists
 import Development.AutomorphicArithmetic.ThetaCorrespondence.GoodReduction.SerreTate
 import Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin
 
@@ -11,8 +8,8 @@ namespace UpperTheory.LiteratureTheorems
 
 open GlobalTheory.Mem.LiteralAutomorphy
 
-private theorem literature_cm (O : OpenLiteratureStatements) : LiteratureCMHypothesis where
-  gm := grothendieck_deformation_of_literature O
+private theorem literature_cm : LiteratureCMHypothesis where
+  gm := grothendieck_deformation_of_literature
   dr := GlobalTheory.abelianDeRham
   dual := GlobalTheory.abelianDualCrystal_of_dual_of_smoothLift GlobalTheory.dualAbelianScheme
     GlobalTheory.SmoothLift.crystallineSmoothLift_of_relations
@@ -21,7 +18,7 @@ private theorem literature_cm (O : OpenLiteratureStatements) : LiteratureCMHypot
   st := UpperTheory.Lit.serreTateGoodReduction
   cm := PositivityTheory.Prw.ellipticMainTheoremCM_holds
   hj := GlobalTheory.Laid.hcfj_holds
-  dri := siegel_klingen_deligne_ribet_of_literature O
+  dri := siegel_klingen_deligne_ribet_of_literature
   pz := PositivityTheory.Prw.partialZetaFunctionalEquation_holds
   fe := GlobalTheory.Top.heckeTateFE
 
@@ -32,8 +29,8 @@ theorem literature_window (O : OpenLiteratureStatements) : UpperTheory.Top.VWin 
     aut := { literature_automorphy O with
       bc := UpperTheory.BaseChangeIdentities.baseChangeN
       gal := O.localGlobalRow }
-    coh := literature_cohomology O
-    cm := literature_cm O }
+    coh := literature_cohomology
+    cm := literature_cm }
 
 end UpperTheory.LiteratureTheorems
 
