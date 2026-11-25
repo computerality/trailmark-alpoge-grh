@@ -1,33 +1,10 @@
+import Development.AutomorphicArithmetic.CharacterBoxes.ConductorZeros
 import Development.AutomorphicArithmetic.CharacterBoxes.HalfPlane
 import Formalism.GammaFactorNonvanishing.RhOfRight
 
 open Complex
 
 namespace Claim
-
-theorem factor_ne_zero {M : ℕ} (ψ : DirichletCharacter ℂ M) {s : ℂ} (hs : 0 < s.re) (p : ℕ)
-    (hp : p.Prime) : (1 : ℂ) - ψ p * (p : ℂ) ^ (-s) ≠ 0 := by
-  -- The term subtracted from 1 has norm at most p^(-Re s), strictly below 1.
-  have hsmall : ‖ψ p * (p : ℂ) ^ (-s)‖ < 1 := by
-    rw [norm_mul]
-    apply mul_lt_one_of_nonneg_of_lt_one_right (ψ.norm_le_one _) (norm_nonneg _)
-    rw [Complex.norm_natCast_cpow_of_pos hp.pos, Complex.neg_re]
-    exact Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast hp.one_lt) (neg_lt_zero.mpr hs)
-  intro h
-  rw [← sub_eq_zero.mp h, norm_one] at hsmall
-  exact hsmall.false
-
-theorem prim_zero {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) [NeZero χ.conductor] {s : ℂ}
-    (hs0 : 0 < s.re) (hs1 : s.re < 1) (h : DirichletCharacter.LFunction χ s = 0) :
-    DirichletCharacter.LFunction χ.primitiveCharacter s = 0 := by
-  have hs : s ≠ 1 := fun e => by rw [e, Complex.one_re] at hs1; exact lt_irrefl _ hs1
-  have key := DirichletCharacter.LFunction_changeLevel χ.conductor_dvd_level
-    χ.primitiveCharacter (Or.inr hs)
-  rw [χ.changeLevel_primitiveCharacter, h] at key
-  rcases mul_eq_zero.mp key.symm with h' | h'
-  · exact h'
-  · obtain ⟨p, hp, hp0⟩ := Finset.prod_eq_zero_iff.mp h'
-    exact absurd hp0 (factor_ne_zero _ hs0 p (Nat.prime_of_mem_primeFactors hp))
 
 theorem gamma_ne_zero {M : ℕ} [NeZero M] (φ : DirichletCharacter ℂ M) {t : ℂ} (ht : 0 < t.re) :
     DirichletCharacter.gammaFactor φ t ≠ 0 := by
@@ -70,8 +47,9 @@ private theorem primitive_zero_on_line (h : HalfPlane) {M : ℕ} [NeZero M]
 theorem strip (h : HalfPlane) : Strip := by
   intro N _ χ s hs0 hs1 hz
   have : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
-  exact primitive_zero_on_line h χ.primitiveCharacter χ.primitiveCharacter_isPrimitive
-    hs0 hs1 (prim_zero χ hs0 hs1 hz)
+  have hs : s ≠ 1 := fun e => by simp [e] at hs1
+  have hprim := (χ.LFunction_eq_zero_iff_primitiveCharacter hs0 (Or.inr hs)).mp hz
+  exact primitive_zero_on_line h χ.primitiveCharacter χ.primitiveCharacter_isPrimitive hs0 hs1 hprim
 
 theorem zeta (h : HalfPlane) : Zeta :=
   Formalism.VW.rh_of_right fun s hs hs1 => by
