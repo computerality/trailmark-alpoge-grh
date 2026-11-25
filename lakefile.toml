@@ -1,6 +1,6 @@
 name = "tree"
 srcDir = "src"
-defaultTargets = ["BuildAid", "CompanionTheory", "Development", "Formalism", "GroundTheory", "GroundTheoryFields", "Lemmata", "PositivityTheory", "ReciprocityTheory", "Supplements", "Main"]
+defaultTargets = ["Main"]
 moreLeanArgs = ["--tstack=400000"]
 
 [leanOptions]
@@ -51,10 +51,6 @@ globs = ["PositivityTheory.+"]
 [[lean_lib]]
 name = "ReciprocityTheory"
 globs = ["ReciprocityTheory.+"]
-
-[[lean_lib]]
-name = "Supplements"
-globs = ["Supplements.+"]
 
 [[lean_lib]]
 name = "Main"
