@@ -1,5 +1,5 @@
 import Formalism.SharpRestriction.Divisibility.SlopeExcess.ConstRankBaseLePolyFourth
-import Formalism.SharpRestriction.Divisibility.SlopeExcess.UniformSizeBoundOfOpenFamily
+import Formalism.SharpRestriction.SmoothDesignExistence.LatticeIndexTer
 import Formalism.SharpRestriction.Divisibility.SlopeExcess.HeightBoundOfComponentBounds
 import Formalism.SharpRestriction.AdmissibleParameterJoins.DIVfromGLm
 import Formalism.SharpRestriction.GlobalSchurBounds.GlobalLinkOfBranchIdentitiesAndMultiplicity
@@ -139,7 +139,7 @@ theorem boundB_of_slopes {eps : ℝ} (Fm : FamP eps) (hT : TuSize Fm) (h : Local
 
 theorem slopes_of_values {eps : ℝ} (Fm : FamP eps) (hT : TuSize Fm)
     (hCV : ∃ x0 : ℝ, ∀ x ≥ x0, ∀ (i : Fm.Ix x) u, Nonempty (flipTwoThree.ColVal (Fm.D x i) u)) : LocalQuadraticParts.SlopesFamily Fm :=
-  J.slopes_family_of_column_values Fm hT (top2c2_dlSize eps Fm) (flipTwoThree.familySlopeLower_of_open Fm (Formalism.L2.GlobalTheoryTheory.TraceIntegrality.lower_slope_inequality_family Fm))
+  J.slopes_family_of_column_values Fm hT (dlSizeF Fm) (flipTwoThree.familySlopeLower_of_open Fm (Formalism.L2.GlobalTheoryTheory.TraceIntegrality.lower_slope_inequality_family Fm))
     (flipTwoThree.familySlopeMax_of_open Fm 4 (Formalism.L2.GlobalTheoryTheory.TraceIntegrality.slope_inequality_family_four Fm)) hCV
 
 theorem boundB_of_values {eps : ℝ} (Fm : FamP eps) (hT : TuSize Fm)
