@@ -1,0 +1,52 @@
+Lean 4.33.1 source recompilation
+PASS Formalism.GammaFactorNonvanishing.RhOfRight 2.9 seconds
+PASS Development.AutomorphicArithmetic.CharacterBoxes.ClaimStrip 2.8 seconds
+PASS Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter 9.5 seconds
+PASS Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable 29.2 seconds
+PASS Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj 31.9 seconds
+PASS Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow 15.2 seconds
+PASS Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin 83.9 seconds
+PASS Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion 24.5 seconds
+PASS Main 33.9 seconds
+REBUILD COMPLETE 9
+
+Lean 4.33.1 kernel replay
+REPLAY Formalism.GammaFactorNonvanishing.RhOfRight
+replaying Formalism.GammaFactorNonvanishing.RhOfRight
+PASS Formalism.GammaFactorNonvanishing.RhOfRight 6.1 seconds
+REPLAY Development.AutomorphicArithmetic.CharacterBoxes.ClaimStrip
+replaying Development.AutomorphicArithmetic.CharacterBoxes.ClaimStrip
+PASS Development.AutomorphicArithmetic.CharacterBoxes.ClaimStrip 5.7 seconds
+REPLAY Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter
+replaying Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter
+PASS Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter 7.1 seconds
+REPLAY Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable
+replaying Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable
+PASS Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable 9.0 seconds
+REPLAY Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj
+replaying Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj
+PASS Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj 11.6 seconds
+REPLAY Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow
+replaying Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow
+PASS Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow 11.2 seconds
+REPLAY Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin
+replaying Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin
+PASS Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin 20.0 seconds
+REPLAY Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion
+replaying Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion
+PASS Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion 28.6 seconds
+REPLAY Main
+replaying Main
+PASS Main 21.0 seconds
+
+Final statement and axiom audit
+riemannHypothesis : RiemannHypothesis
+riemannZeta_eq_zero_re : RiemannZetaZerosOnLine
+LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf
+LFunction_eq_zero_re : DirichletLZerosOnLine
+LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
