@@ -15,3 +15,9 @@ ad147601,Use the same discrete-series model for existence and formal degree,1650
 4c3a022a,Narrow the height and crystalline comparison proofs to the lemmas they use,165081,16641021,164107,16523420
 ddf7642e,Share the theta hypotheses with the automorphic window,165081,16641059,164103,16523168
 a177abad,Remove 978 modules outside the checked RH and Dirichlet GRH imports,164103,16523168,164103,16523168
+d7aa202c,"Reuse the rigidity, covariance and lattice bounds already proved on the main route",164103,16523168,163345,16461808
+8e5785af,"Use the shared de Rham, algebraisation and approximation theorems in theta",164103,16523168,162740,16418034
+b8d62537,Prove once that passing to the conductor preserves L-function zeros,164104,16523150,162741,16418016
+d4552c30,Give the two theta constructions only the 67 input fields their proofs use,164104,16523022,162544,16402971
+472f47ea,Use the supplied local Langlands result and make 40 theta lemmas unconditional,164104,16523021,162544,16402970
+187baa68,"Remove 1,560 modules outside the recompiled theta and analytic proofs",162544,16402970,162544,16402970

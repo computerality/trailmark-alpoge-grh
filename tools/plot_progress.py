@@ -1,5 +1,6 @@
 """Plot the Git checkpoints and the size of representative Lean arguments."""
 import csv
+import re
 import subprocess
 from pathlib import Path
 
@@ -95,10 +96,10 @@ cases = [
                                   threshold+"TemperedProductOfSquareIntegrable"]),
     ("Height lemmas", [height]),
 ]
-fig.text(.073, .279, "Source lines in three arguments this round", fontsize=13, weight="bold")
+fig.text(.073, .279, "Source lines in three arguments from the second round", fontsize=13, weight="bold")
 for i, (label, paths) in enumerate(cases):
     ax = fig.add_subplot(grid[1, 2*i:2*i+2])
-    before, after = [sum(len(read_source(rev, p).splitlines()) for p in paths) for rev in (previous, last)]
+    before, after = [sum(len(read_source(rev, p).splitlines()) for p in paths) for rev in (previous, "a177abad")]
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.set_axis_off()
@@ -109,3 +110,52 @@ for i, (label, paths) in enumerate(cases):
 fig.text(.073, .04, "Bottom bars show the fraction of the preceding checkpoint’s lines retained in the named files.",
          color=gray, fontsize=9)
 fig.savefig(root / "docs/proof-progress.png", dpi=170)
+
+
+def field_count(rev, path, structure):
+    source = read_source(rev, path).decode()
+    record = source.split(f"structure {structure} : Prop where\n", 1)[1]
+    return len(re.match(r"(?:  \w+'? : [^\n]+\n)+", record).group().splitlines())
+
+
+with (root / "docs/proof-reuse.csv").open() as stream:
+    reuse = sorted(csv.DictReader(stream), key=lambda r: int(r["lines"]))
+
+fig, (families, fields) = plt.subplots(1, 2, figsize=(12.7, 5.4), gridspec_kw={"width_ratios": [1.8, 1]})
+fig.subplots_adjust(left=.21, right=.96, top=.74, bottom=.20, wspace=.26)
+fig.text(.055, .91, "Sharing six existing theorems", fontsize=23, weight="bold")
+fig.text(.056, .845, "Round 3   /   {:,} fewer imported lines across {:,} files".format(
+    sum(int(r["lines"]) for r in reuse), sum(int(r["modules"]) for r in reuse)), fontsize=12, color=gray)
+families.set_title("Lines removed from the import closure of Main", loc="left", fontsize=12, weight="bold", pad=12)
+for y, row in enumerate(reuse):
+    count = int(row["lines"])
+    families.barh(y, count, height=.52, color=teal)
+    families.text(count + 750, y, f"{count:,}", va="center", fontsize=10, weight="bold")
+families.set_yticks(range(len(reuse)), [r["theorem"] for r in reuse])
+families.set_xlim(0, max(int(r["lines"]) for r in reuse) * 1.20)
+families.set_xticks([0, 10_000, 20_000, 30_000, 40_000], ["0", "10k", "20k", "30k", "40k"])
+families.set_axisbelow(True)
+families.grid(axis="x", alpha=.22)
+families.spines["left"].set_visible(False)
+families.tick_params(axis="y", length=0)
+
+fields.set_title("Hypotheses supplied to theta", loc="left", fontsize=12, weight="bold", pad=12)
+pair = "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/"
+for y, (title, folder, structure) in enumerate([
+    ("Local theta inputs", "LocalTypeDictionary", "ThetaLocalInputs"),
+    ("Unitary third-place hypotheses", "ThirdPlaceSeries", "UnitaryGroupThirdPlaceHypotheses"),
+]):
+    path = pair + folder + "/BernsteinUnitaryProductIrreducible"
+    old, new = [field_count(rev, path, structure) for rev in ("dcb7956", last)]
+    fields.text(0, y + .33, title, fontsize=10, color=gray)
+    fields.text(0, y + .055, f"{old} → {new}", fontsize=19, weight="bold")
+    fields.barh(y - .18, old, color=rule, height=.13)
+    fields.barh(y - .18, new, color=teal, height=.13)
+fields.set_xlim(0, 60)
+fields.set_ylim(-.50, 1.63)
+fields.set_axis_off()
+fig.text(.055, .073, "Each bar counts lines in files that became unreachable with one substitution. The six sets of files are disjoint.",
+         fontsize=9, color=gray)
+fig.text(.055, .035, "The green portion of each theta bar shows the fields retained after recompiling the consumers of the record.",
+         fontsize=9, color=gray)
+fig.savefig(root / "docs/proof-reuse.png", dpi=170)
