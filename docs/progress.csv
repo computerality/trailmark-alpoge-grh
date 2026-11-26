@@ -26,3 +26,9 @@ d4552c30,Give the two theta constructions only the 67 input fields their proofs 
 3ec89d71,Prove the critical-line implication once for primitive characters including zeta,162545,16392496,162542,16383082
 ef3d6026,Use the product and quotient lemmas directly at their patching callers,162545,16392492,162542,16383078
 6ec153b3,Retire the three expanded arithmetic modules outside the checked proof,162542,16383078,162542,16383078
+9a9dec1a,Import the exact arithmetic and geometric inputs used by fifteen proof branches,162542,16383066,161986,16332437
+5630c6f6,Prove three continuous-cohomology reductions at their natural statements,162542,16383152,161981,16329571
+1d4e2f5d,"Share nine proofs of arithmetic, local representation, and theta identities",162542,16383153,161675,16296570
+e74d553f,Drop unused indefinite-real namespace opens from volume proofs,162542,16383153,161675,16296570
+9e3ca50c,Release the height-bound admissibility construction from divisor arithmetic,162542,16383150,161590,16291089
+5ef070dc,Retire 952 modules outside the verified import closure of Main,161590,16291089,161590,16291089
