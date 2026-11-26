@@ -2,7 +2,7 @@ import Mathlib
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.MapPairDetCovec
 import Development.AbelianVarietyTheory.Proofs.HermitianTraceForms.ExistsIsComplEigenSubOfValuationRing
 import Development.AbelianVarietyTheory.Proofs.CubicalLineBundles.DetCondTensorDefinite
-import Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.AdmissibleModelsOfHtBound
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.MultAddMultConj
 
 set_option autoImplicit false
 
@@ -67,7 +67,7 @@ theorem latSt : LatSt := by
   haveI : Module.Finite (c.V W) K := EigenSplit.finite_eigenSub_of_valuationRing _ _
   have hrk : Fintype.card (Ind Dw τ.1) = Module.finrank (c.V W) K := by
     rw [hK, finrank_eig, Fintype.card_sum, Fintype.card_fin, Fintype.card_fin,
-      GlobalTheory.ShFam.Pad.AdmExist.mult_add_mult_conj]
+      GlobalTheory.ConjugateMultiplicitySum.mult_add_mult_conj]
   let b : Module.Basis (Ind Dw τ.1) (c.V W) K := (Module.finBasis (c.V W) K).reindex (Fintype.equivFinOfCardEq hrk).symm
   obtain ⟨Q, hQ⟩ := EigenSplit.exists_isCompl_eigenSub_of_valuationRing (EigenSplit.baseChangeAction (c.V W) (actZ Dw)) σ
   let pr := Submodule.linearProjOfIsCompl K Q hQ

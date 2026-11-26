@@ -1,7 +1,7 @@
 import Mathlib
 import Development.AbelianVarietyTheory.Definitions.GaloisGeometry.ThetaSeriesDataHypothesesBelowMaximalLevel
 import Development.AbelianVarietyTheory.Proofs.SatakeParameters.ExistsRingEquivTranscendental
-import Development.AbelianVarietyTheory.Proofs.DecoratedLatticeProofs.OneSubTwoOmegaSq
+import ReciprocityTheory.ReductiveGroups.UnramifiedIntegrals.FgStatus
 import Development.AbelianVarietyTheory.PublishedTheorems.GlobalTheta.ExistsMemIdealInvariants
 import Development.AbelianVarietyTheory.PublishedTheorems.WeberRayClassFields.WeberRayFieldSt
 import Development.AbelianVarietyTheory.Proofs.SatakeParameters.JInvNormLeOne
@@ -21,6 +21,6 @@ theorem curveEx_of_cm (h2 : Formalism.L2.Th1.CM.CM2) (h3 : Formalism.L2.Th1.CM.C
   exact ⟨g, hLT, h5, hAt, hIn, hM, hc, hd, hχ, hgl.symm, hAt.2.2.2.1⟩
 
 theorem exists_genusOne_formal_iso_of_unramified_good_reduction (h : Formalism.L2.Th1.CM.CM2) : CurveEx :=
-  curveEx_of_cm h GlobalTheory.HondaCM3.cm3
+  curveEx_of_cm h ReciprocityTheory.ChartRestriction.L1.cmIntegralityThree
 
 end GlobalTheory.TwV.Lt

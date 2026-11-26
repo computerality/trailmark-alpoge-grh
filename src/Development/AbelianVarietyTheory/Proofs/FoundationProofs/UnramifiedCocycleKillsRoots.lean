@@ -1,6 +1,6 @@
 import Mathlib
 import Development.AbelianVarietyTheory.Definitions.Foundations.FinalTheorems
-import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.MemIneSmulIff
+import Development.AbelianVarietyTheory.Proofs.FoundationProofs.IdealEqComap
 import Development.AbelianVarietyTheory.Proofs.FoundationProofs.NormSmulLeSelf
 
 noncomputable section
@@ -62,8 +62,9 @@ theorem killsMu_ine {Ω C : Type} [Field Ω] [Algebra ℚ Ω] [Monoid C] {w q : 
     {χ : G ℚ Ω →* C} (hχ : KillsMu (normV w) χ) {B : ValuationSubring Ω} (hB : IsPlaceOver B q)
     {s : G ℚ Ω} (hs : s ∈ Ine (F := ℚ) B) : χ s = 1 := by
   have hp := prime_normV w
+  -- A rational prime belongs to a unique height-one prime of 𝓞 ℚ.
   have hpq : ((normV w : ℕ) : 𝓞 ℚ) ∉ q.asIdeal := fun h =>
-    hqw (GlobalTheory.PlaceConjQ.eq_of_prime_mem hp h (Ideal.absNorm_mem w.asIdeal))
+    hqw (GlobalTheory.IdealComapPreimage.main hp h (Ideal.absNorm_mem w.asIdeal))
   have hN : ¬ B.valuation ((normV w : ℕ) : Ω) < 1 := by
     have := not_valuation_lt_one_of_isPlaceOver hpq hB 1
     simpa using this

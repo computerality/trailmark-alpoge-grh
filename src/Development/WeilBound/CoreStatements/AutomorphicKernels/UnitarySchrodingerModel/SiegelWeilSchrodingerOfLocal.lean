@@ -6,7 +6,7 @@ import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.WhittakerNondeg
 import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.FockSplittingMaximalCompactStatement
 import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.WhittakerAdditivityStatement
 import Development.WeilBound.CoreStatements.AutomorphicKernels.UnitarySchrodingerModel.UnitarySchrodingerLemmas.SphericalBigCell.IfrBAddOfWeilThetaConvergence
-import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.MatchingMonomialStatement
+import Development.WeilBound.CoreStatements.AutomorphicKernels.UnitarySchrodingerModel.UnitarySchrodingerLemmas.SchrodingerMatching.MatchMono
 import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.DictionaryMaximalCompactPartsStatement
 import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.AnisotropyOfRangeStatement
 import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.WhittakerMaximalCompactGeneralStatement
@@ -21,7 +21,7 @@ open PositivityTheory.Rg.Sw.Glob
 
 theorem coefND_of (hW : GlobalTheory.Published.WeilThetaConvergence) (hG : PositivityTheory.SiegelWeilFormula.Gen.WhitGenLt) : CoefND :=
   GlobalTheory.T.nondegenerate_of_whittaker GlobalTheory.T.unfolding_holds (GlobalTheory.T.theta_coefficient_of_convergence hW)
-    (GlobalTheory.T.whittaker_nondegenerate_of_iwasawa (GlobalTheory.T.whittaker_maximal_compact_general hG (GlobalTheory.T.dictionary_maximal_compact_parts GlobalTheory.T.fock_splitting_maximal_compact GlobalTheory.T.whittaker_additivity (PositivityTheory.PfSWUS.HandIAdd.ifrBAdd_of_weilThetaConvergence hW) GlobalTheory.T.matching_monomial) GlobalTheory.T.anisotropy_of_range))
+    (GlobalTheory.T.whittaker_nondegenerate_of_iwasawa (GlobalTheory.T.whittaker_maximal_compact_general hG (GlobalTheory.T.dictionary_maximal_compact_parts GlobalTheory.T.fock_splitting_maximal_compact GlobalTheory.T.whittaker_additivity (PositivityTheory.PfSWUS.HandIAdd.ifrBAdd_of_weilThetaConvergence hW) PositivityTheory.PfSWUS.SwMatch.matchMono) GlobalTheory.T.anisotropy_of_range))
 
 end PositivityTheory.PfSWUS
 

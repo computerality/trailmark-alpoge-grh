@@ -6,7 +6,7 @@ import Development.AbelianVarietyTheory.PublishedTheorems.GaloisCohomology₂.La
 import Development.AutomorphicSpectrum.Proofs.GlobalProofs.GeometricLemma
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.BernsteinZelevinskyFinitenessHolds
 import Development.AbelianVarietyTheory.Proofs.TwistedOperators.ZelevinskyGrothendieckPolynomialRingOfSegments
-import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.RankEquivariantFunctionalsCongr
+import Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.SegmentRepresentation
 import Development.WeilBound.CoreStatements.AutomorphicKernels.GrothendieckRingPolynomial.GrothendieckRingPolynomialOfSeg
 
 noncomputable section
@@ -58,7 +58,7 @@ theorem iwahori_fixed_vector_unipotent : K7 := by
   intro E Ω _ _ _ _ _ A w h rc hrc a σ hσ
   have hG : GlobalTheory.Published.GeometricLemma := GlobalTheory.CompanionTheory.GeoLink.geometricLemma
   have hBZ : GlobalTheory.Published.BernsteinZelevinskyFiniteness := GlobalTheory.bernsteinZelevinskyFiniteness_holds
-  have hSeg : GlobalTheory.Published.SegmentRepresentation := GlobalTheory.CompanionTheory.StdSubTop.segmentRepresentation
+  have hSeg : GlobalTheory.Published.SegmentRepresentation := GlobalTheory.segmentRepresentation'
   have hZ : GlobalTheory.Published.ZelevinskyPolynomialRing :=
     GlobalTheory.zelevinskyPolynomialRing_of_parts hBZ hSeg (PositivityTheory.Groth.grothendieckRingPolynomial_of_seg hSeg)
   obtain ⟨art, ha, ε, -, L⟩ := id hrc

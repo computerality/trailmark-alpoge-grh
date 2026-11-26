@@ -62,7 +62,7 @@ import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardThe
 import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardTheoremStatements.RealMetaplecticRepresentation
 import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardTheoremStatements.SchurOrthogonalitySquareIntegrable
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.ArakelovCycleHeights.CycleHeightFormulas.CycleHeightsDirect
-import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.ChernDegreeComplex.ChernDegreeComplex
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.DegreeEqIntegralTopChernFormComplex
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.MultiplicityOneRigidity.GelfandKazhdanDualOfRigidity
 import Development.WeilBound.CoreStatements.TemperedRepresentationTheory.NefDivisors.NefRR
 import Development.WeilBound.CoreStatements.TotallyDisjointProducts.SLGLProductIrreducibility.TdpFill
@@ -101,7 +101,7 @@ theorem cycle_heights_of_literature : GlobalTheory.Published.CycleHeights :=
 theorem ar_degree_of_literature : GlobalTheory.Published.ArDegree :=
   PositivityTheory.Prw.arDegree_of
     (GlobalTheory.Published.CycleHeights.heightProjection cycle_heights_of_literature)
-    PositivityTheory.Tls2.Chern2.chernDegreeComplex
+    GlobalTheory.ChernDegree.chernDegreeComplex
 
 theorem arith_hilbert_samuel_of_literature : GlobalTheory.Published.ArithHilbertSamuel :=
   GlobalTheory.arithHilbertSamuel_of_principalisation PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisation_closed
