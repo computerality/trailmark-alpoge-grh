@@ -5,7 +5,7 @@ import Formalism.SharpRestriction.LevelLetterCocycles.ChainRows
 import Development.AutomorphicSpectrum.Definitions.NonGaloisLines.TopLine
 import Development.AutomorphicSpectrum.Proofs.NonGaloisProofs.GoodOAdicCompleteCompactBasisStatement
 import Development.AutomorphicSpectrum.Proofs.NonGaloisProofs.LatticeOpenCompactNhdsBasisStatement
-import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.FgZ1T
+import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.CompactQuotientSubmodule
 open NumberField IsDedekindDomain Formalism Formalism.ConjugateSelfDual Formalism.BasicNotions Formalism.BasicNotions.Loc Formalism.MainNotions Formalism.MainNotions.N Formalism.WeaklyAdmissibleFiltrations Module GlobalTheory.CompanionTheory.LocDual
 
 noncomputable section
@@ -28,8 +28,41 @@ theorem fg_Z1T [TopologicalSpace LL] [ContinuousSMul LL V] [IsTopologicalAddGrou
     (hB : (nhds (0 : V)).HasBasis (fun _ : ℕ => True) (fun n => (fun x => ϖ ^ n • x) '' (L.T : Set V)))
     (hK : IsCompact (Set.range (algebraMap O LL)))
     (hI : StableSub L (Ideal.span {ϖ ^ 1} • ⊤ : Submodule O ↥L.T)) (hfin : Finite ↥(quotientCocycles L _ hI)) :
-    (latticeCocycles L).FG :=
-  _root_.UpperTheory.Reformulated.B.Gub2.fg_Z1T L h0 hB hK hI hfin
+    (latticeCocycles L).FG := by
+  -- Reduction of a continuous lattice cocycle is locally constant modulo ϖ.
+  have hred (c : latticeCocycles L) : redT L _ c ∈ quotientCocycles L _ hI := by
+    refine ⟨(IsLocallyConstant.iff_eventually_eq _).2 fun g => ?_, fun g h => ?_⟩
+    · have hcont : Continuous (c : G → V) := c.2.1.1
+      have hlim := (hcont.sub (continuous_const (y := (c : G → V) g))).tendsto g
+      rw [Pi.sub_apply, sub_self] at hlim
+      filter_upwards [hlim (hB.mem_of_mem (i := 1) trivial)] with y hy
+      obtain ⟨v, hv, hvy⟩ := hy
+      refine (Submodule.Quotient.eq _).2 ((mem_smulTop L ϖ _).2 ⟨⟨v, hv⟩, Subtype.ext ?_⟩)
+      change ϖ • v = (c : G → V) y - (c : G → V) g
+      simpa only [pow_one, Pi.sub_apply] using hvy
+    · have hmul : evT L (g * h) c = evT L g c + actT L g (evT L h c) :=
+        Subtype.ext (c.2.1.2 g h)
+      change Submodule.mkQ _ (evT L (g * h) c) = _
+      rw [hmul, map_add]
+      rfl
+  refine UpperTheory.compact_quotient_submodule (LL := LL) (latticeCocycles L) ϖ
+    ((redT L _).codRestrict (quotientCocycles L _ hI) hred) hK ?_ ?_
+  · intro U hU
+    rw [nhds_pi, Filter.mem_pi] at hU
+    obtain ⟨I, hIf, t, ht, hsub⟩ := hU
+    obtain ⟨n, -, hn⟩ := hB.mem_iff.1 ((Filter.biInter_mem hIf).2 fun i _ => ht i)
+    exact ⟨n, fun z hz => hsub fun i hi =>
+      Set.mem_iInter₂.1 (hn ⟨z i, hz.2 i trivial, rfl⟩) i hi⟩
+  · -- A cocycle in the kernel can be divided by ϖ at every group element.
+    intro z hz
+    refine ⟨(algebraMap O LL ϖ)⁻¹ • (z : G → V),
+      ⟨(continuousCocycles ρ).smul_mem _ z.2.1, fun g _ => ?_⟩, ?_⟩
+    · obtain ⟨y, hy⟩ := (mem_smulTop L ϖ (evT L g z)).1
+        ((Submodule.Quotient.mk_eq_zero _).1 (congrFun (congrArg Subtype.val hz) g))
+      have hval : ϖ • (y : V) = (z : G → V) g := congrArg Subtype.val hy
+      rw [Pi.smul_apply, ← hval, ← algebraMap_smul LL ϖ, inv_smul_smul₀ h0]
+      exact y.2
+    · rw [← algebraMap_smul LL ϖ, smul_inv_smul₀ h0]
 
 theorem t2Space_of_lattice_nhds_basis [IsTopologicalAddGroup V] [IsNoetherianRing O] [IsLocalRing O] (L : Lattice (O := O) ρ) {ϖ : O}
     (hϖ : ¬ IsUnit ϖ)

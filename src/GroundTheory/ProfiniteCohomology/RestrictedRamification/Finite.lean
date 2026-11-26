@@ -3,7 +3,7 @@ import GroundTheory.ProfiniteCohomology.RestrictedRamification.FiniteRoots
 import GroundTheory.ProfiniteCohomology.RestrictedRamification.FiniteOpen
 import GroundTheory.ProfiniteCohomology.RestrictedRamification.BaseChange
 import GroundTheory.ProfiniteCohomology.LocalClassFormation.FiniteVanishing.Devissage
-import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.FiniteCohomologyOfTrivialOfCyclic
+import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.CyclicTrivialInductionRing
 set_option maxSynthPendingDepth 1
 
 noncomputable section
@@ -70,8 +70,26 @@ theorem finite_cohomology_of_trivial_of_cyclic {H : Type} [Group H] [Topological
       (∀ (g : H) (c : C), C.ρ g c = c) → (∀ c : C, n • c = 0) → Finite (cohomology C r))
     (A : Rep.{0} (ULift.{0} ℤ) H) [IsDiscreteRep A] [Finite A]
     (htriv : ∀ (g : H) (a : A), A.ρ g a = a) (hA : ∀ a : A, n • a = 0) :
-    Finite (cohomology A r) :=
-  _root_.UpperTheory.Reformulated.B.Gua5.finite_cohomology_of_trivial_of_cyclic n r hcyc A htriv hA
+    Finite (cohomology A r) := by
+  -- Every finite trivial module is built by extensions from cyclic modules.
+  refine UpperTheory.cyclic_trivial_induction n
+    (fun B => ∀ [IsDiscreteRep B], Finite (cohomology B r)) ?_ ?_ A inferInstance htriv hA
+  · intro C _ _ htrivC hC _
+    exact hcyc C htrivC hC
+  · intro X Y Z f g hX hZ hf hfg hg hfinX hfinZ _
+    have : X.ρ.IsTrivial := ⟨fun a => LinearMap.ext (hX a)⟩
+    have : Z.ρ.IsTrivial := ⟨fun a => LinearMap.ext (hZ a)⟩
+    let S := ShortComplex.mk f g (by ext x; exact hfg.apply_apply_eq_zero x)
+    have hS : S.ShortExact := {
+      mono_f := (Rep.mono_iff_injective f).2 hf
+      epi_g := (Rep.epi_iff_surjective g).2 hg
+      exact := by
+        rw [← ShortComplex.exact_map_iff_of_faithful _ (forget₂ (Rep (ULift.{0} ℤ) H) (ModuleCat (ULift.{0} ℤ))),
+          ShortComplex.moduleCat_exact_iff]
+        exact fun b hb => (hfg b).1 hb }
+    exact finite_of_exact (cohomologyMap f r).hom.toAddMonoidHom
+      (cohomologyMap g r).hom.toAddMonoidHom
+      ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1 (cohomology_exact₂ hS r))
 
 theorem finite_cohomology_of_res_top {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (A : Rep.{0} (ULift.{0} ℤ) H) [IsDiscreteRep A] (r : ℕ)
