@@ -1,15 +1,23 @@
 # Simplification checkpoints
 
-| Verified source snapshot | Lean files | Physical lines | Lines removed since preceding snapshot |
-|---|---:|---:|---:|
-| Original archive · `d016056c` | 175,187 | 17,374,215 | — |
-| First round · `453b6a38` | 165,081 | 16,641,514 | 732,701 |
-| Second round · `a177abad` | 164,103 | 16,523,168 | 118,346 |
-| Third round · `187baa68` | 162,544 | 16,402,970 | 120,198 |
+| Verified source snapshot | Lean files | Physical lines | Lines removed since preceding snapshot | Cached Lean audit, mean |
+|---|---:|---:|---:|---:|
+| Original archive · `d016056c` | 175,187 | 17,374,215 | — | 28.1 s |
+| First round · `453b6a38` | 165,081 | 16,641,514 | 732,701 | 29.6 s |
+| Second round · `a177abad` | 164,103 | 16,523,168 | 118,346 | 27.6 s |
+| Third round · `187baa68` | 162,544 | 16,402,970 | 120,198 | 25.5 s |
 
 Three rounds removed **971,245 lines (5.59%)** from the original archive. The third removed 1,560 files and added one shared analytic lemma file. The retired files accounted for 120,051 lines. The edits and the new file saved another 147 lines on balance.
 
 ![Source size across Git commits, direct imports, and lines in three arguments](proof-progress.png)
+
+## Verification time
+
+![Source file counts, physical lines and cached audit time at four verified checkpoints](checkpoint-stats.png)
+
+The audit column measures elapsed time for Lean 4.33.1 to load each checkpoint's compiled proofs, check the five public statements against explicit Mathlib types, trace their axioms and write its imported module list. Each checkpoint ran once to warm the filesystem cache. Two measured runs followed in opposite checkpoint orders, on the same machine with eight Lean threads. The timer covered `lean -j8 tools/Audit.lean` within the Lake environment, with `RH_AUDIT_MODULES` set. Each snapshot used the same audit source. All twelve runs produced the expected types, axiom lists and project module sets. [Individual run times](checkpoint-audits.csv) · [Audit source](../tools/Audit.lean)
+
+The full independent con-leche comparisons took **9 min 05.8 s** for the original NDJSON export on 32 workers and **22 min 57.6 s** for the current compiled modules on 24 workers. Both times run through the final challenge check. Including the surrounding scripts, the original wall time was 9 min 56.8 s and the latest log spanned about 23 min 09 s. Different input formats, worker counts and concurrent work limit comparisons between them. The first two simplification rounds used incremental kernel replays of 9 and 51 modules. The approximate elapsed spans of the replay logs were **2 min 01 s**, **10 min 16 s** and, for round three's 554 modules, **15 min 53 s**. These measurements cover verification using prebuilt dependencies. The time for a clean build of the entire source tree is unknown. [Verification record](verification.txt)
 
 ## Third round
 
@@ -61,7 +69,7 @@ The independent con-leche checker then justified all five obligations of a separ
 
 ## Repeating the measurements
 
-From a built checkout, the following commands compare the source graph with Lean's environment and regenerate both charts.
+From a built checkout, the following commands compare the source graph with Lean's environment and regenerate the charts.
 
 ```bash
 uv run --with trailmark==0.9.1 python tools/trailmark_census.py src --workers 8 > /tmp/rh-census.jsonl

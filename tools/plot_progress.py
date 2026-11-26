@@ -159,3 +159,41 @@ fig.text(.055, .073, "Each bar counts lines in files that became unreachable wit
 fig.text(.055, .035, "The green portion of each theta bar shows the fields retained after recompiling the consumers of the record.",
          fontsize=9, color=gray)
 fig.savefig(root / "docs/proof-reuse.png", dpi=170)
+
+# Plot the audit timings alongside the size of each verified source snapshot.
+with (root / "docs/checkpoint-audits.csv").open() as stream:
+    audits = list(csv.DictReader(stream))
+sizes = {r["commit"]: r for r in rows}
+snapshots = [sizes[a["commit"]] for a in audits]
+labels = [a["checkpoint"] for a in audits]
+points = list(range(len(audits)))
+runs = [(float(a["run_1_seconds"]), float(a["run_2_seconds"])) for a in audits]
+means = [(a + b) / 2 for a, b in runs]
+
+fig, axes = plt.subplots(1, 3, figsize=(12.7, 4.9))
+fig.subplots_adjust(left=.078, right=.97, bottom=.22, top=.71, wspace=.42)
+fig.text(.055, .90, "Four proof checkpoints", fontsize=23, weight="bold")
+fig.text(.056, .82, "Project source under src/ and wall time to audit the same five public statements",
+         fontsize=12, color=gray)
+metrics = [
+    ("Lean files", [int(s["source_modules"]) for s in snapshots], lambda n: f"{n/1000:g}k"),
+    ("Physical lines", [int(s["source_lines"]) for s in snapshots], lambda n: f"{n/1_000_000:g}m"),
+    ("Cached Lean audit", means, lambda n: f"{n:g} s"),
+]
+for ax, (name, values, label_tick) in zip(axes, metrics):
+    color = amber if ax is axes[-1] else teal
+    ax.set_title(name, loc="left", weight="bold", fontsize=12, pad=12)
+    ax.plot(points, values, color=color, marker="o", linewidth=2, zorder=3)
+    ax.set_xticks(points, labels)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _, fmt=label_tick: fmt(value)))
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
+    ax.margins(x=.09, y=.18)
+    ax.grid(axis="y", alpha=.22)
+axes[-1].vlines(points, [min(pair) for pair in runs], [max(pair) for pair in runs], color=amber, lw=2)
+for i, pair in enumerate(runs):
+    axes[-1].plot([i, i], pair, linestyle="none", marker="_", color=amber, ms=9)
+fig.text(.055, .084, "Audit dots show the two-run mean. Whiskers span both times. Each snapshot had one warm-up run.",
+         fontsize=9, color=gray)
+fig.text(.055, .039, "Lean 4.33.1  ·  8 threads  ·  prebuilt proof modules  ·  public types, axiom dependencies and imported modules",
+         fontsize=9, color=gray)
+fig.savefig(root / "docs/checkpoint-stats.png", dpi=170)
