@@ -21,3 +21,8 @@ b8d62537,Prove once that passing to the conductor preserves L-function zeros,164
 d4552c30,Give the two theta constructions only the 67 input fields their proofs use,164104,16523022,162544,16402971
 472f47ea,Use the supplied local Langlands result and make 40 theta lemmas unconditional,164104,16523021,162544,16402970
 187baa68,"Remove 1,560 modules outside the recompiled theta and analytic proofs",162544,16402970,162544,16402970
+09e103e4,Use stabilizers and the first isomorphism theorem in patching,162544,16392517,162544,16392517
+7a03eabf,Factor eight Hecke invariance proofs through the double quotient and reuse integral adelic multiplication,162545,16392497,162542,16383083
+3ec89d71,Prove the critical-line implication once for primitive characters including zeta,162545,16392496,162542,16383082
+ef3d6026,Use the product and quotient lemmas directly at their patching callers,162545,16392492,162542,16383078
+6ec153b3,Retire the three expanded arithmetic modules outside the checked proof,162542,16383078,162542,16383078

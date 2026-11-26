@@ -9,20 +9,22 @@ flowchart TD
   Window --> Bound["Nonvanishing for every character"]
   Inputs --> Theta["Theta matching and covolume estimate"]
   Theta --> Bound
-  Bound --> Primitive["Primitive functional equation"]
-  Primitive --> Strip["Zeros in the strip for every character"]
+  Bound --> Line["The real parts of two reflected zeros are at most ½ and sum to 1"]
+  Primitive["Primitive functional equation"] --> Line
+  Line --> Strip["Zeros in the strip for every character"]
   Euler["A character and its primitive character have the same zeros for Re(s) > 0, away from the pole"] --> Strip
   Euler --> Bound
-  Bound --> ModOne["Modulus one gives zeta nonvanishing"]
-  ModOne --> RH["Completed-zeta symmetry gives RH"]
+  Line --> RH["Riemann hypothesis"]
+  ModOne["Zeta at modulus one, with the trivial gamma zeros excluded"] --> RH
   classDef result fill:#007c7a,color:#fff,stroke:#005c5b
   class Bound,Strip,RH result
 ```
 
 ## The short analytic deductions
 
-- **For zeta**, specialize the nonvanishing bound to the unique character of modulus one. A nontrivial zero to the left of the line is a zero of completed zeta because its gamma factor is nonzero. The functional equation reflects that zero to the right, contradicting nonvanishing. A zero already on the right contradicts the same bound directly. [Completed-zeta reflection](src/Formalism/GammaFactorNonvanishing/RhOfRight.lean)
-- **For a primitive character**, the functional equation reflects a zero on the left of the critical line to a zero of the inverse character on the right. For an arbitrary character, the change-of-level formula multiplies the primitive L-function by Euler factors. Each factor is nonzero when `0 < s.re` because the term subtracted from one has norm strictly less than one. The resulting equivalence transfers both zeros in the strip and nonvanishing in the right half-plane. [Euler factors and the shared equivalence](src/Development/AutomorphicArithmetic/CharacterBoxes/ConductorZeros.lean) · [Reflection in the strip](src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean) · [Transfer of nonvanishing](src/Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean)
+- **Shared reflection.** Suppose a primitive character has a zero at `s`, away from zero and one, and its gamma factor is nonzero there. The completed functional equation gives a zero of the inverse character at `1 − s`. Nonvanishing on the right bounds both real parts by ½. They sum to one, so each is ½. [Primitive reflection and the critical-line lemma](src/Formalism/GammaFactorNonvanishing/RhOfRight.lean)
+- **For zeta**, take the character of modulus one. Zeta is nonzero at zero, and the remaining gamma zeros are precisely the negative even integers excluded in the statement of RH. This lets the shared argument cover every nontrivial zeta zero, including candidates outside the open strip. [Modulus-one specialization](src/Formalism/GammaFactorNonvanishing/RhOfRight.lean)
+- **For an arbitrary character**, pass to its primitive character. Each removed Euler factor is nonzero for `0 < s.re` because the term subtracted from one has norm less than one. Inside the strip the primitive gamma factor is nonzero, so the same reflection applies. [Euler factors](src/Development/AutomorphicArithmetic/CharacterBoxes/ConductorZeros.lean) · [Zeros in the strip](src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean)
 
 ## The arithmetic input
 
