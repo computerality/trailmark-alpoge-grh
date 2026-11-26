@@ -1,3 +1,4 @@
+import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.IwahoriDoubleCoset
 import Mathlib
 import Development.WeilBound.RepresentationTheoryGL.ArchimedeanBaseChange.ArchimedeanBaseChangeProof.SatakeExponents.UniformizerValuations.MatchT
 import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.LocalAlgebraHolds
@@ -187,39 +188,11 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
 theorem fU_left {w : Pl E} {n : ℕ} (b : GLw n w) (ϖ : (w.adicCompletion E)ˣ) (l : Fin (n / 2) → ℤ) {k : UL n w}
     (hk : k ∈ iwU n w b) (γ : UL n w) : fU n w b ϖ l (k * γ) = fU n w b ϖ l γ := by
-  have : (∃ x ∈ iwU n w b, ∃ z ∈ iwU n w b, (k * γ).1 = x.1 * (b * tdiag ϖ (wexp n l) * b⁻¹) * z.1) ↔
-      (∃ x ∈ iwU n w b, ∃ z ∈ iwU n w b, γ.1 = x.1 * (b * tdiag ϖ (wexp n l) * b⁻¹) * z.1) := by
-    constructor
-    · rintro ⟨x, hx, z, hz, e⟩
-      refine ⟨k⁻¹ * x, mul_mem (inv_mem hk) hx, z, hz, ?_⟩
-      have e' : k.1 * γ.1 = x.1 * (b * tdiag ϖ (wexp n l) * b⁻¹) * z.1 := e
-      show γ.1 = k.1⁻¹ * x.1 * (b * tdiag ϖ (wexp n l) * b⁻¹) * z.1
-      calc γ.1 = k.1⁻¹ * (k.1 * γ.1) := by group
-        _ = _ := by rw [e']; simp only [mul_assoc]
-    · rintro ⟨x, hx, z, hz, e⟩
-      refine ⟨k * x, mul_mem hk hx, z, hz, ?_⟩
-      show k.1 * γ.1 = k.1 * x.1 * (b * tdiag ϖ (wexp n l) * b⁻¹) * z.1
-      rw [e]
-      simp only [mul_assoc]
-  simp only [fU, this]
+  simpa only [mul_one] using fU_translate b ϖ l γ hk (one_mem _)
 
 theorem fU_right {w : Pl E} {n : ℕ} (b : GLw n w) (ϖ : (w.adicCompletion E)ˣ) (l : Fin (n / 2) → ℤ) {k : UL n w}
     (hk : k ∈ iwU n w b) (γ : UL n w) : fU n w b ϖ l (γ * k) = fU n w b ϖ l γ := by
-  have : (∃ x ∈ iwU n w b, ∃ z ∈ iwU n w b, (γ * k).1 = x.1 * (b * tdiag ϖ (wexp n l) * b⁻¹) * z.1) ↔
-      (∃ x ∈ iwU n w b, ∃ z ∈ iwU n w b, γ.1 = x.1 * (b * tdiag ϖ (wexp n l) * b⁻¹) * z.1) := by
-    constructor
-    · rintro ⟨x, hx, z, hz, e⟩
-      refine ⟨x, hx, z * k⁻¹, mul_mem hz (inv_mem hk), ?_⟩
-      have e' : γ.1 * k.1 = x.1 * (b * tdiag ϖ (wexp n l) * b⁻¹) * z.1 := e
-      show γ.1 = x.1 * (b * tdiag ϖ (wexp n l) * b⁻¹) * (z.1 * k.1⁻¹)
-      calc γ.1 = (γ.1 * k.1) * k.1⁻¹ := by group
-        _ = _ := by rw [e']; simp only [mul_assoc]
-    · rintro ⟨x, hx, z, hz, e⟩
-      refine ⟨x, hx, z * k, mul_mem hz hk, ?_⟩
-      show γ.1 * k.1 = x.1 * (b * tdiag ϖ (wexp n l) * b⁻¹) * (z.1 * k.1)
-      rw [e]
-      simp only [mul_assoc]
-  simp only [fU, this]
+  simpa only [one_mul] using fU_translate b ϖ l γ (one_mem _) hk
 
 theorem fU_hecke {w : Pl E} (hw : ¬ IsSplitAt w) {n : ℕ} (b : GLw n w) (ϖ : (w.adicCompletion E)ˣ)
     (l : Fin (n / 2) → ℤ) (hc : Continuous (cj w)) : IsHecke (iwU n w b) (fU n w b ϖ l) :=
@@ -228,27 +201,11 @@ theorem fU_hecke {w : Pl E} (hw : ¬ IsSplitAt w) {n : ℕ} (b : GLw n w) (ϖ : 
 
 theorem dcos_left' {n : ℕ} {w : Pl E} (t : GLw n w) {i : GLw n w} (hi : i ∈ iwGL n w) (g : GLw n w) :
     dcos n w t (i * g) = dcos n w t g := by
-  have : (∃ x ∈ iwGL n w, ∃ z ∈ iwGL n w, i * g = x * t * z) ↔ (∃ x ∈ iwGL n w, ∃ z ∈ iwGL n w, g = x * t * z) := by
-    constructor
-    · rintro ⟨x, hx, z, hz, e⟩
-      refine ⟨i⁻¹ * x, mul_mem (inv_mem hi) hx, z, hz, ?_⟩
-      calc g = i⁻¹ * (i * g) := by group
-        _ = _ := by rw [e]; simp only [mul_assoc]
-    · rintro ⟨x, hx, z, hz, e⟩
-      exact ⟨i * x, mul_mem hi hx, z, hz, by rw [e]; simp only [mul_assoc]⟩
-  simp only [dcos, this]
+  simpa only [mul_one] using dcos_translate t g hi (one_mem _)
 
 theorem dcos_right' {n : ℕ} {w : Pl E} (t : GLw n w) {i : GLw n w} (hi : i ∈ iwGL n w) (g : GLw n w) :
     dcos n w t (g * i) = dcos n w t g := by
-  have : (∃ x ∈ iwGL n w, ∃ z ∈ iwGL n w, g * i = x * t * z) ↔ (∃ x ∈ iwGL n w, ∃ z ∈ iwGL n w, g = x * t * z) := by
-    constructor
-    · rintro ⟨x, hx, z, hz, e⟩
-      refine ⟨x, hx, z * i⁻¹, mul_mem hz (inv_mem hi), ?_⟩
-      calc g = (g * i) * i⁻¹ := by group
-        _ = _ := by rw [e]; simp only [mul_assoc]
-    · rintro ⟨x, hx, z, hz, e⟩
-      exact ⟨x, hx, z * i, mul_mem hz hi, by rw [e]; simp only [mul_assoc]⟩
-  simp only [dcos, this]
+  simpa only [one_mul] using dcos_translate t g (one_mem _) hi
 
 def dd (a b : ℕ) (w : Pl E) (t₁ : GLw a w) (t₂ : GLw b w) : GLw a w × GLw b w → ℂ :=
   fun m => dcos a w t₁ m.1 * dcos b w t₂ m.2

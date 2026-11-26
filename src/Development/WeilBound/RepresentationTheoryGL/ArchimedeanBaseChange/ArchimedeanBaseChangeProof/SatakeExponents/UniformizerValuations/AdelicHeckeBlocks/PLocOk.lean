@@ -1,11 +1,10 @@
+import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.IwahoriDoubleCoset
 import Development.WeilBound.RepresentationTheoryGL.ArchimedeanBaseChange.ArchimedeanBaseChangeProof.SatakeExponents.UniformizerValuations.FrameL
 import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.IsCompactSupportDcos
 import Development.AutomorphicSpectrum.Proofs.BlockDecomposition.ConstantTermLocallyConstant
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbsHalfBlockDetIntegralGLInvariant
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.BlockLevelsEqIntegralGLOfUnramified
 import Development.AbelianVarietyTheory.Definitions.Foundations.IsSatVecUOfIsSphericalU
-import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.BorelApproximation
-import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.ZeroContDiffOnSupported
 
 noncomputable section
 
@@ -146,12 +145,12 @@ section Place
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
 theorem dcos_left {m : ℕ} {w : Pl E} (t k g : GLw m w) (hk : k ∈ iwGL m w) :
-    dcos m w t (k * g) = dcos m w t g :=
-  _root_.UpperTheory.Reformulated.B.BorelApproximation.dcos_left t k g hk
+    dcos m w t (k * g) = dcos m w t g := by
+  simpa only [mul_one] using dcos_translate t g hk (one_mem _)
 
 theorem dcos_right {m : ℕ} {w : Pl E} (t k g : GLw m w) (hk : k ∈ iwGL m w) :
-    dcos m w t (g * k) = dcos m w t g :=
-  _root_.UpperTheory.Reformulated.B.H23.dcos_right t k g hk
+    dcos m w t (g * k) = dcos m w t g := by
+  simpa only [one_mul] using dcos_translate t g (one_mem _) hk
 
 theorem isHecke_iwahori_pair_double_coset {a b : ℕ} (w : Pl E) (ϖ : (w.adicCompletion E)ˣ) (x : Fin a → ℤ) (y : Fin b → ℤ) :
     IsHecke (I2 a b w) (dc2 w ϖ x y) := by

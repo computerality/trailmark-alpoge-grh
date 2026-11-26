@@ -1,7 +1,7 @@
 import Mathlib
 import Development.AbelianVarietyTheory.Proofs.SatakeParameters.IsIdemOfAlgebraMap
 import Development.AbelianVarietyTheory.Proofs.AdelicLatticeProofs.ExistsIntegralSplitIdempotentOverTwo
-import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.MulMemIntA
+import Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsCoordLattice
 open IsDedekindDomain NumberField
 open scoped TensorProduct
 
@@ -16,7 +16,7 @@ theorem one_mem_intAf : (1 : Formalism.MainNotions.GlobalTheoryTheory.GenusMassV
 
 theorem mul_mem_intA {x y : Formalism.MainNotions.GlobalTheoryTheory.GenusMassVolumes.Af F ⊗[F] E} (hx : x ∈ GlobalTheory.PlaceComp.intA F E)
     (hy : y ∈ GlobalTheory.PlaceComp.intA F E) : x * y ∈ GlobalTheory.PlaceComp.intA F E :=
-  by apply _root_.UpperTheory.Reformulated.B.Uc13.mul_mem_intA <;> assumption
+  GlobalTheory.SplitHeckeLabel.mul_mem_intA hx hy
 
 end GlobalTheory.OrdLift
 
