@@ -1,3 +1,37 @@
+Simplification rounds five through seven, source checkpoint 5ef070dc61e4dc08f01bbfb753e593795236d27e
+Previous verified source 6ec153b3. Lean 4.33.1, Trailmark 0.9.1, con-leche 5dc36dc15b7bee891a02406b78a8ac816a47baad.
+
+Lean re-elaborated all 945 affected and retained project modules, including Main.
+The sorted olean digest manifest has SHA-256 20b1362e9b32441e9f9bbaabc45851f47dc625fcdc97dd4a5c1b4f7ca4a54e68.
+Each record contains the olean SHA-256, two spaces, the module name and a newline. The module list is in docs/replayed-modules.txt.
+Kernel replay passed for 945 modules and 6151 safe declarations.
+Overlapping theorem bodies checked under fresh names: 82. Unsafe or partial entries: 0.
+Stock leanchecker replayed Main. Lake re-elaborated src/Main.lean with the verified modules installed.
+Matched 335 previous named public declarations in 51 retained, edited modules (335 structurally equal, 0 by conversion).
+The comparator checked every previous named public declaration in the retained, edited files against the preceding compiled checkout.
+
+Trailmark parsed 161,590 Lean files, including 1,130,738 function-kind nodes and 4,934,029 edges. Its grammar emitted diagnostics in 145,765 files.
+Lean's loaded project modules agreed with both the Trailmark import graph and the source headers. The checked closure contains 16,291,089 physical lines.
+The 952 retired source files and their previous compiled modules were outside that closure.
+
+The Mathlib-only challenge was compiled separately. In verified mode with 28 workers, con-leche justified all five obligations from Main and accepted 1,455,145 solution declaration records in 1474.7 seconds through the final challenge.
+With eight Lean threads, the paired warm audit runs took 34.109 and 33.906 seconds for round four, and 33.800 and 36.945 seconds for this checkpoint.
+
+riemannHypothesis : RiemannHypothesis
+riemannZeta_eq_zero_re : RiemannZetaZerosOnLine
+LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf
+LFunction_eq_zero_re : DirichletLZerosOnLine
+LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Earlier verification records
+
+The module lists and checkout paths in the following entries refer to their respective source revisions.
+
 Fourth simplification round, source checkpoint 6ec153b391bbb4abb312f4bfcd86a26824e47bc9
 Previous working source 187baa68. Lean 4.33.1, Trailmark 0.9.1, con-leche 5dc36dc15b7bee891a02406b78a8ac816a47baad.
 

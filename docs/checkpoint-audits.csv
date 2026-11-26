@@ -1,6 +1,7 @@
-checkpoint,commit,run_1_seconds,run_2_seconds,full_checker_seconds,full_checker_workers,full_checker_input,paired_run_1_seconds,paired_run_2_seconds
-Start,d016056c,27.642,28.539,545.8,32,NDJSON export,,
-Round 1,453b6a38,31.971,27.193,,,,,
-Round 2,a177abad,28.228,27.043,,,,,
-Round 3,187baa68,25.058,26.036,1377.6,24,compiled Lean modules,34.375,35.109
-Now,6ec153b3,33.310,33.311,1323.0,28,compiled Lean modules,34.138,33.980
+checkpoint,commit,run_1_seconds,run_2_seconds,full_checker_seconds,full_checker_workers,full_checker_input,paired_run_1_seconds,paired_run_2_seconds,round_4_7_run_1_seconds,round_4_7_run_2_seconds
+Start,d016056c,27.642,28.539,545.8,32,NDJSON export,,,,
+Round 1,453b6a38,31.971,27.193,,,,,,,
+Round 2,a177abad,28.228,27.043,,,,,,,
+Round 3,187baa68,25.058,26.036,1377.6,24,compiled Lean modules,34.375,35.109,,
+Round 4,6ec153b3,33.310,33.311,1323.0,28,compiled Lean modules,34.138,33.980,34.109,33.906
+Now,5ef070dc,33.800,36.945,1474.7,28,compiled Lean modules,,,33.800,36.945

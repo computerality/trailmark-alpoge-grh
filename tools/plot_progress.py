@@ -193,14 +193,18 @@ for ax, (name, values, label_tick) in zip(axes, metrics):
 axes[-1].vlines(points, [min(pair) for pair in runs], [max(pair) for pair in runs], color=amber, lw=2)
 for i, pair in enumerate(runs):
     axes[-1].plot([i, i], pair, linestyle="none", marker="_", color=amber, ms=9)
-paired = [(i, (float(a["paired_run_1_seconds"]) + float(a["paired_run_2_seconds"])) / 2)
-          for i, a in enumerate(audits) if a.get("paired_run_1_seconds")]
-if paired:
-    x, y = zip(*paired)
-    axes[-1].plot(x, y, color=teal, marker="D", markerfacecolor=paper, linestyle=":",
-                  markersize=5, label="Paired rerun", zorder=4)
-    axes[-1].legend(loc="upper left", frameon=False, fontsize=8)
-fig.text(.055, .084, "Dots show the checkpoint means and whiskers span their two runs. Open diamonds show the last two revisions retimed together.",
+for first_key, second_key, marker, pair_color, label in [
+    ("paired_run_1_seconds", "paired_run_2_seconds", "D", teal, "Rounds 3 & 4"),
+    ("round_4_7_run_1_seconds", "round_4_7_run_2_seconds", "s", gray, "Rounds 4 & 7"),
+]:
+    paired = [(i, (float(a[first_key]) + float(a[second_key])) / 2)
+              for i, a in enumerate(audits) if a.get(first_key)]
+    if paired:
+        x, y = zip(*paired)
+        axes[-1].plot(x, y, color=pair_color, marker=marker, markerfacecolor=paper, linestyle=":",
+                      markersize=5, label=label, zorder=4)
+axes[-1].legend(loc="upper left", frameon=False, fontsize=7)
+fig.text(.055, .084, "Dots and whiskers show the mean and range of two runs. Open markers connect checkpoints timed in the same session.",
          fontsize=9, color=gray)
 fig.text(.055, .039, "Lean 4.33.1  ·  8 threads  ·  prebuilt proof modules  ·  public types, axiom dependencies and imported modules",
          fontsize=9, color=gray)
