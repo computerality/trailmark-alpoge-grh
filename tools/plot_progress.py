@@ -50,7 +50,7 @@ trials = [i for i, r in enumerate(rows) if r["commit"][:7] in {"c814e7e", "ad147
 if trials:
     hist.scatter(trials, [imported[i] for i in trials], s=29, facecolor=paper, edgecolor=teal, zorder=3)
     hist.annotate("Before four imports were restored", (trials[0], imported[trials[0]]),
-                  xytext=(-10, 0), textcoords="offset points", ha="right", va="center", fontsize=8)
+                  xytext=(0, 7), textcoords="offset points", ha="center", va="bottom", fontsize=8)
 hist.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v/1e6:g}m" if v >= 1e6
                                             else (f"{v/1000:g}k" if v else "0")))
 hist.yaxis.set_major_locator(MaxNLocator(5))
@@ -146,7 +146,7 @@ for y, (title, folder, structure) in enumerate([
     ("Unitary third-place hypotheses", "ThirdPlaceSeries", "UnitaryGroupThirdPlaceHypotheses"),
 ]):
     path = pair + folder + "/BernsteinUnitaryProductIrreducible"
-    old, new = [field_count(rev, path, structure) for rev in ("dcb7956", last)]
+    old, new = [field_count(rev, path, structure) for rev in ("dcb7956", "187baa68")]
     fields.text(0, y + .33, title, fontsize=10, color=gray)
     fields.text(0, y + .055, f"{old} → {new}", fontsize=19, weight="bold")
     fields.barh(y - .18, old, color=rule, height=.13)
@@ -165,14 +165,14 @@ with (root / "docs/checkpoint-audits.csv").open() as stream:
     audits = list(csv.DictReader(stream))
 sizes = {r["commit"]: r for r in rows}
 snapshots = [sizes[a["commit"]] for a in audits]
-labels = [a["checkpoint"] for a in audits]
+labels = [a["checkpoint"].replace("Round ", "Round\n") for a in audits]
 points = list(range(len(audits)))
 runs = [(float(a["run_1_seconds"]), float(a["run_2_seconds"])) for a in audits]
 means = [(a + b) / 2 for a, b in runs]
 
 fig, axes = plt.subplots(1, 3, figsize=(12.7, 4.9))
 fig.subplots_adjust(left=.078, right=.97, bottom=.22, top=.71, wspace=.42)
-fig.text(.055, .90, "Four proof checkpoints", fontsize=23, weight="bold")
+fig.text(.055, .90, "Verified proof checkpoints", fontsize=23, weight="bold")
 fig.text(.056, .82, "Project source under src/ and wall time to audit the same five public statements",
          fontsize=12, color=gray)
 metrics = [
@@ -183,7 +183,8 @@ metrics = [
 for ax, (name, values, label_tick) in zip(axes, metrics):
     color = amber if ax is axes[-1] else teal
     ax.set_title(name, loc="left", weight="bold", fontsize=12, pad=12)
-    ax.plot(points, values, color=color, marker="o", linewidth=2, zorder=3)
+    ax.plot(points, values, color=color, marker="o", linewidth=2, zorder=3,
+            label="Checkpoint" if ax is axes[-1] else None)
     ax.set_xticks(points, labels)
     ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _, fmt=label_tick: fmt(value)))
     ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
@@ -192,7 +193,14 @@ for ax, (name, values, label_tick) in zip(axes, metrics):
 axes[-1].vlines(points, [min(pair) for pair in runs], [max(pair) for pair in runs], color=amber, lw=2)
 for i, pair in enumerate(runs):
     axes[-1].plot([i, i], pair, linestyle="none", marker="_", color=amber, ms=9)
-fig.text(.055, .084, "Audit dots show the two-run mean. Whiskers span both times. Each snapshot had one warm-up run.",
+paired = [(i, (float(a["paired_run_1_seconds"]) + float(a["paired_run_2_seconds"])) / 2)
+          for i, a in enumerate(audits) if a.get("paired_run_1_seconds")]
+if paired:
+    x, y = zip(*paired)
+    axes[-1].plot(x, y, color=teal, marker="D", markerfacecolor=paper, linestyle=":",
+                  markersize=5, label="Paired rerun", zorder=4)
+    axes[-1].legend(loc="upper left", frameon=False, fontsize=8)
+fig.text(.055, .084, "Dots show the checkpoint means and whiskers span their two runs. Open diamonds show the last two revisions retimed together.",
          fontsize=9, color=gray)
 fig.text(.055, .039, "Lean 4.33.1  ·  8 threads  ·  prebuilt proof modules  ·  public types, axiom dependencies and imported modules",
          fontsize=9, color=gray)

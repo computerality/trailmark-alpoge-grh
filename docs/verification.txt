@@ -1,9 +1,43 @@
+Fourth simplification round, source checkpoint 6ec153b391bbb4abb312f4bfcd86a26824e47bc9
+Previous working source 187baa68. Lean 4.33.1, Trailmark 0.9.1, con-leche 5dc36dc15b7bee891a02406b78a8ac816a47baad.
+
+PASS 421 retained modules re-elaborated, including all retained reverse importers of the changed sources.
+The sorted olean digest manifest has SHA-256 3f4f0ac037a4518cbb58c8e116e586de5deb9432f11606e910c2dfebc98cba24.
+Each record consists of the olean SHA-256, two spaces, the module name and a newline. The module list is in docs/replayed-modules.txt.
+Kernel replay passed for 421 modules and 2893 safe declarations.
+Overlapping theorem bodies checked under fresh names: 170. Unsafe or partial entries: 0.
+Stock leanchecker replayed Main. The normal search path has the rebuilt modules installed, and lake env lean -R src src/Main.lean re-elaborated the entry point successfully.
+
+Matched 142 previous named public declarations in 11 retained, edited modules (142 structurally equal, 0 by conversion).
+Use lake env lean --tstack=400000 --run tools/CompareInterfaces.lean <previous-compiled-root> <module-list>, with one module per line. The list contains paths modified in both revisions under src, converted to dotted module names.
+Lean accepted both original patching proofs at their compact statements and both new proofs at the original expanded statements.
+
+A separately compiled Mathlib-only challenge used tools/check_challenge.py with --verified and 28 workers.
+con-leche justified its five axioms from Main, accepting 1,456,949 solution declaration records in 1323.0 seconds through the final challenge.
+riemannHypothesis : RiemannHypothesis
+riemannZeta_eq_zero_re : RiemannZetaZerosOnLine
+LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf
+LFunction_eq_zero_re : DirichletLZerosOnLine
+LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Trailmark's complete post-pruning census, the source imports, and Lean's actual module listing agree on all 162,542 project modules and 16,383,078 physical source lines. Three modules outside the import closure accounted for 9,414 lines.
+
+Cached Lean -j8 audit on the ordinary project path with one warm-up took 33.310 and 33.311 seconds.
+Paired cached audit of rounds three and four in previous–current–current–previous order returned 34.375, 34.138, 33.980, 35.109 seconds. All four type, axiom and module-list comparisons passed.
+
+The experimental two-weight certificate independently elaborated and stock leanchecker replayed PrimeIntervalWeights. Its lower_bound theorem had the same three axiom dependencies as S_small. The original and experimental conclusions both typechecked against the interval 100 ≤ N < 20000.
+
 Third simplification round, source checkpoint 187baa68c797a0c9848cdc32c690e975ea29bbed
 Incremental parent snapshot dcb7956869aa17d7aab013abd02712ba2b3ff89c
 Lean 4.33.1 · Trailmark 0.9.1 · con-leche 5dc36dc15b7bee891a02406b78a8ac816a47baad
 
 PASS 554 retained modules re-elaborated from source, including every retained reverse importer of the changes.
-Batch inputs are in docs/replayed-modules.txt. SHA-256 of the sorted records (olean SHA-256, two spaces, module, newline): 0c8ec13a1b3d5e8f3d655977bb9a2fcecafb39a44c42ebea8014894a27a29cc4
+The round-three inputs are archived at af9f227 in docs/replayed-modules.txt. SHA-256 of the sorted records (olean SHA-256, two spaces, module, newline): 0c8ec13a1b3d5e8f3d655977bb9a2fcecafb39a44c42ebea8014894a27a29cc4
 Every compiled file matched its recorded digest immediately before kernel replay and after installation on the normal Lake search path.
 lake env lean --tstack=400000 --run tools/ReplayModules.lean docs/replayed-modules.txt
 Kernel replay passed for 554 modules and 1910 safe declarations.
