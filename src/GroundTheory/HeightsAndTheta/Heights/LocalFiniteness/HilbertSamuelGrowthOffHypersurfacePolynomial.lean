@@ -104,7 +104,6 @@ import GroundTheory.HeightsAndTheta.Heights.HodgeLowerBound.PTwinFlagGenPtValue
 import GroundTheory.HeightsAndTheta.Heights.HodgeLowerBound.PTwinFlagPolyValue
 import GroundTheory.HeightsAndTheta.Heights.HodgeLowerBound.PTwinFlagSpec
 import GroundTheory.HeightsAndTheta.Heights.HodgeLowerBound.MUConjInv
-import GroundTheory.HeightsAndTheta.Heights.MatrixCharts.Imports
 import GroundTheory.HeightsAndTheta.Heights.MatrixCharts.PChartLowerHeightsound
 import GroundTheory.HeightsAndTheta.Heights.MatrixCharts.PChartPeriodImPos
 import GroundTheory.HeightsAndTheta.Heights.MatrixCharts.PCuspCovolume

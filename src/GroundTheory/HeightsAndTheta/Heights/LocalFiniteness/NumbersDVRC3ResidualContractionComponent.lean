@@ -11,7 +11,6 @@ import GroundTheory.HeightsAndTheta.Heights.HeightComparison.POrbitChartQuot
 import GroundTheory.HeightsAndTheta.Heights.HeightComparison.POrbitChartResidue
 import GroundTheory.HeightsAndTheta.Heights.HeightComparison.PPlacesRingQuot
 import GroundTheory.HeightsAndTheta.Heights.HeightComparison.PSubringPrimeMaximal
-import GroundTheory.HeightsAndTheta.Heights.ChowlaSelberg.Assembly
 import GroundTheory.HeightsAndTheta.Heights.ChowlaSelberg.PDeltaIntSeries
 import GroundTheory.HeightsAndTheta.Heights.ChowlaSelberg.PHeckeRatioExpansion
 import GroundTheory.HeightsAndTheta.Heights.ChowlaSelberg.PHeckeRatioHolo

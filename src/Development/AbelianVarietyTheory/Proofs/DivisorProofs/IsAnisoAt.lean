@@ -9,7 +9,6 @@ import Development.AbelianVarietyTheory.Proofs.DivisorProofs.HasIwasawaOfSmul
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.CosetConvolutionContinuation
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.TamagawaAdelicHaarEqMapProductMeasure
 import Development.AbelianVarietyTheory.Proofs.DivisorProofs.AdelicFourierMemSchwartzTotallyReal
-import Development.AbelianVarietyTheory.Definitions.Divisors.SecSpaceBotNeBot
 
 noncomputable section
 

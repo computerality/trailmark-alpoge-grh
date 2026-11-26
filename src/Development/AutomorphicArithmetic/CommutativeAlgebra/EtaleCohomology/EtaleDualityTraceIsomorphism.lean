@@ -33,7 +33,6 @@ import Development.AutomorphicArithmetic.CommutativeAlgebra.EtaleCohomology.N81
 import Development.AutomorphicArithmetic.CommutativeAlgebra.EtaleCohomology.E4
 import Development.AutomorphicArithmetic.CommutativeAlgebra.EtaleCohomology.EtaleAxioms.A0
 import Development.AutomorphicArithmetic.CommutativeAlgebra.EtaleCohomology.EtaleAxioms.A0Alt
-import Development.AutomorphicArithmetic.CommutativeAlgebra.EtaleCohomology.EtaleAxioms.A11
 
 namespace UpperTheory.Et
 
